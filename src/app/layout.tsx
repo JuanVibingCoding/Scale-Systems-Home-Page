@@ -1,127 +1,70 @@
-import type {Metadata} from 'next';
-import {Inter} from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Figtree } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
-import ClientLayout from '@/components/ClientLayout';
+import Cabecera from '@/components/Cabecera';
+import Contacto from '@/components/Contacto';
+import Entradas from '@/components/Entradas';
+import Pie from '@/components/Pie';
+import { PedidoProvider } from '@/components/Pedido';
+import { SERVICIO } from '@/content/servicios';
+import { CORREO, GA_ID, NOMBRE, REDES, SERVICIOS, SITE_URL, TEL_E164, jsonLd } from '@/lib/sitio';
 
-const inter = Inter({subsets: ['latin'], display: 'swap'});
+const figtree = Figtree({ subsets: ['latin'], display: 'swap', variable: '--font-figtree' });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_APP_URL || 'https://scalesystems.dev';
+const TITULO = 'Diseño web, automatización y chatbots con IA en Venezuela | Scale Systems';
+const DESCRIPCION = 'Hacemos páginas web, automatizaciones y chatbots con IA para negocios de Venezuela. Cuéntanos qué te frena y te decimos por dónde empezar. Diagnóstico gratis.';
 
 export const metadata: Metadata = {
-  icons: {
-    icon: '/favicon.ico',
-  },
-  title: {
-    default:
-      'Automatización e IA para Empresas en Venezuela | Scale Systems',
-    template: '%s | Scale Systems',
-  },
-  description:
-    'Agencia de automatización e inteligencia artificial en Venezuela. Diseñamos sistemas que trabajan por ti 24/7, optimizando tiempo, reduciendo costos y escalando tus ventas.',
-  keywords: [
-    'automatización',
-    'inteligencia artificial',
-    'chatbots',
-    'diseño web',
-    'Venezuela',
-    'Scale Systems',
-    'CRM',
-    'WhatsApp bot',
-  ],
   metadataBase: new URL(SITE_URL),
+  title: { default: TITULO, template: '%s | Scale Systems' },
+  description: DESCRIPCION,
+  applicationName: NOMBRE,
   openGraph: {
-    type: 'website',
-    locale: 'es_VE',
-    siteName: 'Scale Systems',
-    title: 'Automatización e IA para Empresas en Venezuela | Scale Systems',
-    description:
-      'Agencia de automatización e inteligencia artificial. Diseñamos sistemas que trabajan por ti 24/7.',
-    images: [
-      {
-        url: '/logos/ScaleSystemsLogo250.png',
-        width: 250,
-        height: 250,
-        alt: 'Logo de Scale Systems - Agencia de Automatización e IA en Venezuela',
-      },
-    ],
+    type: 'website', locale: 'es_VE', siteName: NOMBRE, title: TITULO, description: DESCRIPCION, url: '/',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Scale Systems: páginas web, automatización y chatbots con IA' }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Scale Systems | Automatización e IA',
-    description:
-      'Agencia de automatización e inteligencia artificial en Venezuela.',
-    images: ['/logos/ScaleSystemsLogo250.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: 'summary_large_image' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Scale Systems',
-    url: SITE_URL,
-    logo: `${SITE_URL}/logos/ScaleSystemsLogo250.png`,
-    description:
-      'Agencia de automatización e inteligencia artificial en Venezuela.',
-    areaServed: {
-      '@type': 'Country',
-      name: 'Venezuela',
-    },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      email: 'hola@scalesystems.com.ve',
-      telephone: '+58-412-123-4567',
-      contactType: 'customer service',
-    },
-  };
+export const viewport: Viewport = { themeColor: '#10131f' };
 
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Scale Systems',
-    url: SITE_URL,
-  };
+const NEGOCIO = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Organization', 'ProfessionalService'], '@id': `${SITE_URL}/#negocio`, name: NOMBRE, url: SITE_URL,
+      logo: `${SITE_URL}/logos/scale-systems-icono.png`, image: `${SITE_URL}/og.png`, description: DESCRIPCION,
+      email: CORREO, telephone: TEL_E164,
+      address: { '@type': 'PostalAddress', addressLocality: 'Valencia', addressRegion: 'Carabobo', addressCountry: 'VE' },
+      areaServed: { '@type': 'Country', name: 'Venezuela' },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: CORREO, telephone: TEL_E164, availableLanguage: 'es', areaServed: 'VE' },
+      ...(REDES.length && { sameAs: REDES.map((r) => r.url) }),
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Servicios', itemListElement: SERVICIOS.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.nombre, description: SERVICIO[s.id].resumen, url: `${SITE_URL}/servicio/${s.id}` } })) },
+    },
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#web`, name: NOMBRE, url: SITE_URL, inLanguage: 'es-VE', publisher: { '@id': `${SITE_URL}/#negocio` } },
+  ],
+};
 
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className="h-full antialiased">
-      <body
-        className={`min-h-screen bg-scale-bg text-scale-text font-sans selection:bg-scale-accent selection:text-scale-bg flex flex-col ${inter.className}`}
-      >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteSchema),
-          }}
-        />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-4NRHGDQC84"
-          strategy="afterInteractive"
-        />
+    <html lang="es-VE" className={figtree.variable} suppressHydrationWarning>
+      <body>
+        {/* Aplica el tema guardado antes de pintar, para que no parpadee. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('tema')==='claro')document.documentElement.dataset.tema='claro'}catch(e){}" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(NEGOCIO)} />
+        <PedidoProvider>
+          <Cabecera />
+          <main>{children}</main>
+          <Contacto />
+          <Pie />
+          <Entradas />
+        </PedidoProvider>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-4NRHGDQC84');
-          `}
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');`}
         </Script>
-        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );

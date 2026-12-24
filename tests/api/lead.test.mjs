@@ -1,90 +1,111 @@
 /**
- * Test script para POST /api/lead
- * Uso: node tests/api/lead.test.mjs
- * Requiere: servidor local (vercel dev) corriendo en http://localhost:3000
+ * Pruebas de POST /api/lead y POST /api/chat sin tocar nada real.
+ * Levanta un Supabase y un Resend falsos en local y arranca la web apuntando a ellos.
+ *
+ * Uso:  npm run build && node tests/api/lead.test.mjs
  */
+import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
 
-const BASE = process.env.TEST_URL || 'http://localhost:3000';
-const LEAD_ENDPOINT = `${BASE}/api/lead`;
+const PUERTO = 3177, FALSO = 3178;
+const filas = [], correos = [];
+let fallaDb = false, fallaCorreo = false, exigeCorreo = false;
 
-const validPayload = {
-  name: 'Carlos Pérez',
-  email: 'carlos@empresa.com',
-  company: 'Empresa C.A.',
-  phone: '+58 412 123 4567',
-  service: 'web-dev',
-  message: 'Hola, me interesa crear una landing page moderna para mi negocio.',
-  _hp: '',
-};
-
-async function test(label, fn) {
-  try {
-    await fn();
-    console.log(`  ✅ ${label}`);
-  } catch (err) {
-    console.error(`  ❌ ${label}: ${err.message}`);
-    process.exitCode = 1;
+const falso = createServer(async (req, res) => {
+  let cuerpo = '';
+  for await (const c of req) cuerpo += c;
+  const json = (s, d) => { res.writeHead(s, { 'Content-Type': 'application/json' }); res.end(d === undefined ? '' : JSON.stringify(d)); };
+  const url = new URL(req.url, 'http://x');
+  if (url.pathname === '/emails') {
+    if (fallaCorreo) return json(500, { name: 'application_error', message: 'caído' });
+    correos.push(JSON.parse(cuerpo));
+    return json(200, { id: 'x' });
   }
-}
-
-async function post(body, expectedStatus) {
-  const res = await fetch(LEAD_ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json();
-  if (res.status !== expectedStatus) {
-    throw new Error(`Esperado ${expectedStatus}, recibido ${res.status}: ${JSON.stringify(data)}`);
+  if (fallaDb) return json(500, { code: 'XX000', message: 'caída' });
+  if (req.method === 'POST') {
+    const f = JSON.parse(cuerpo);
+    if (exigeCorreo && !f.email) return json(400, { code: '23502', message: 'null value in column "email"' });
+    if (f.email && filas.some((x) => x.email === f.email)) return json(409, { code: '23505', message: 'duplicate key' });
+    filas.push({ id: String(filas.length + 1), ...f });
+    return json(201);
   }
-  return data;
-}
+  const col = url.searchParams.has('id') ? 'id' : 'email';
+  const fila = filas.find((x) => x[col] === url.searchParams.get(col).slice(3));
+  if (req.method === 'PATCH') { Object.assign(fila, JSON.parse(cuerpo)); return json(204); }
+  return json(200, fila ? [fila] : []);
+}).listen(FALSO);
 
-async function run() {
-  console.log(`\n🧪 Test: POST ${LEAD_ENDPOINT}\n`);
-
-  await test('Envío válido → 200', async () => {
-    const data = await post(validPayload, 200);
-    if (!data.success) throw new Error('success=false');
-  });
-
-  await test('Email inválido → 400', async () => {
-    await post({ ...validPayload, email: 'correo-invalido' }, 400);
-  });
-
-  await test('Nombre muy corto → 400', async () => {
-    await post({ ...validPayload, name: 'A' }, 400);
-  });
-
-  await test('Mensaje muy corto → 400', async () => {
-    await post({ ...validPayload, message: 'Corto' }, 400);
-  });
-
-  await test('Email duplicado → 409', async () => {
-    await post(validPayload, 409);
-  });
-
-  await test('Rate limit → 429 (tras exceder 5 solicitudes por ventana)', async () => {
-    for (let i = 0; i < 4; i++) {
-      await post({
-        name: `Test ${i}`,
-        email: `test${i}@ejemplo.com`,
-        message: 'Mensaje de prueba para verificar rate limiting en el endpoint.',
-        _hp: '',
-      }, 200);
-    }
-    await post({
-      name: 'Rate Limit',
-      email: 'ratelimit@ejemplo.com',
-      message: 'Este mensaje debería ser rechazado por rate limiting.',
-      _hp: '',
-    }, 429);
-  });
-
-  console.log(`\n✅ Pruebas completadas.\n`);
-}
-
-run().catch((err) => {
-  console.error(`\n💥 Error fatal: ${err.message}`);
-  process.exitCode = 1;
+const web = spawn('npx', ['next', 'start', '-p', PUERTO], {
+  env: { ...process.env, SUPABASE_URL: `http://localhost:${FALSO}`, SUPABASE_SECRET_KEY: 'prueba', RESEND_API_KEY: 're_prueba', RESEND_BASE_URL: `http://localhost:${FALSO}`, NOTIFY_EMAILS: 'equipo@prueba.test', GEMINI_API_KEY: '' },
+  stdio: process.env.VER ? 'inherit' : 'ignore', detached: true,
 });
+
+let ip = 0;
+const post = async (ruta, d, h = {}) => {
+  const r = await fetch(`http://localhost:${PUERTO}${ruta}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-forwarded-for': `10.0.0.${++ip}`, ...h }, body: JSON.stringify(d) });
+  return { s: r.status, d: await r.json() };
+};
+const lead = (d, h) => post('/api/lead', { name: 'Ana Pérez', message: 'Quiero una página', ...d }, h);
+
+let malas = 0;
+const es = (nombre, ok, detalle) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${nombre}`); if (!ok) { malas++; console.log('      ', JSON.stringify(detalle)); } };
+
+try {
+  for (let i = 0; i < 60; i++) { try { await fetch(`http://localhost:${PUERTO}/robots.txt`); break; } catch { await new Promise((r) => setTimeout(r, 500)); } }
+
+  let r = await lead({ email: 'Ana@Correo.com', services: ['web-dev', 'automation'], plan: 'Starter' });
+  es('con correo: guarda, avisa y confirma', r.s === 200 && filas[0]?.email === 'ana@correo.com' && filas[0].service === 'web-dev' && filas[0].message.includes('Diseño web, Automatización') && filas[0].message.includes('Plan: Starter') && correos.length === 2, { r, filas, n: correos.length });
+
+  correos.length = 0;
+  r = await lead({ email: 'ana@correo.com', message: 'Segundo mensaje' });
+  es('correo repetido: no se pierde', r.s === 200 && filas.length === 1 && filas[0].message.includes('Quiero una página') && filas[0].message.includes('Segundo mensaje') && correos[0].subject.startsWith('Volvió a escribir'), { r, filas, correos });
+
+  correos.length = 0;
+  r = await lead({ phone: '0412 555 0134' });
+  es('solo WhatsApp: guarda y avisa, sin confirmación', r.s === 200 && filas[1]?.phone === '0412 555 0134' && filas[1].email === null && correos.length === 1 && !correos[0].reply_to, { r, filas, correos });
+
+  exigeCorreo = true; correos.length = 0;
+  r = await lead({ phone: '0412 555 0199' });
+  es('solo WhatsApp sin la migración: el aviso llega igual', r.s === 200 && correos.length === 1 && correos[0].html.includes('no se pudo guardar'), { r, correos });
+  exigeCorreo = false;
+
+  correos.length = 0;
+  await lead({ email: 'malo@correo.com', name: '<img src=x onerror=1>', message: '<script>alert(1)</script>' });
+  es('el HTML de la persona va escapado', correos.length === 2 && !correos.some((c) => /<script|<img src=x/.test(c.html)), correos);
+
+  fallaCorreo = true;
+  r = await lead({ email: 'b@correo.com' });
+  es('sin correo pero con base: aceptado', r.s === 200, r);
+  fallaDb = true;
+  r = await lead({ email: 'c@correo.com' });
+  es('si falla todo, lo dice', r.s === 502, r);
+  fallaCorreo = false;
+  r = await lead({ email: 'd@correo.com' });
+  es('sin base pero con correo: aceptado', r.s === 200, r);
+  fallaDb = false;
+
+  es('sin mensaje: aceptado', (await lead({ email: 'e@correo.com', message: '' })).s === 200);
+  es('correo inválido: 400', (await lead({ email: 'mal' })).s === 400);
+  es('sin contacto: 400', (await lead({})).s === 400);
+  es('nombre corto: 400', (await lead({ name: 'A', email: 'f@correo.com' })).s === 400);
+  es('cuerpo roto: 400', (await post('/api/lead', null)).s === 400);
+  const antes = filas.length;
+  r = await lead({ email: 'robot@correo.com', _hp: 'http://spam' });
+  es('trampa para robots: no guarda', r.s === 200 && filas.length === antes, r);
+
+  const misma = { 'x-forwarded-for': '9.9.9.9' }, codigos = [];
+  for (let i = 0; i < 6; i++) codigos.push((await lead({ email: `g${i}@correo.com` }, misma)).s);
+  es('límite de 5 por minuto', codigos.join() === '200,200,200,200,200,429', codigos);
+
+  es('chat: mensaje vacío 400', (await post('/api/chat', { message: ' ' })).s === 400);
+  es('chat: mensaje enorme 400', (await post('/api/chat', { message: 'a'.repeat(1001) })).s === 400);
+  es('chat: sin clave 503', (await post('/api/chat', { message: 'Hola' })).s === 503);
+  const c = [];
+  for (let i = 0; i < 11; i++) c.push((await post('/api/chat', { message: 'Hola' }, misma)).s);
+  es('chat: límite de 10 por minuto', c[9] === 503 && c[10] === 429, c);
+} finally {
+  process.kill(-web.pid);
+  falso.close();
+}
+console.log(malas ? `\n${malas} pruebas fallaron` : '\nTodas las pruebas pasaron');
+process.exit(malas ? 1 : 0);

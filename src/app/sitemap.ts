@@ -1,48 +1,13 @@
-import type {MetadataRoute} from 'next';
-import {getAllPosts} from '@/lib/blog';
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_APP_URL || 'https://scalesystems.dev';
+import type { MetadataRoute } from 'next';
+import { getAllPosts } from '@/lib/blog';
+import { SERVICIOS, SITE_URL } from '@/lib/sitio';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getAllPosts().map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
-
+  const posts = getAllPosts();
   return [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${SITE_URL}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/servicio/diseno-web`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/servicio/automatizacion`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/servicio/chatbots`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    ...posts,
+    { url: SITE_URL, changeFrequency: 'weekly', priority: 1 },
+    ...SERVICIOS.map((s) => ({ url: `${SITE_URL}/servicio/${s.id}`, changeFrequency: 'monthly' as const, priority: 0.9 })),
+    { url: `${SITE_URL}/blog`, lastModified: posts[0] && new Date(posts[0].date), changeFrequency: 'weekly', priority: 0.8 },
+    ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date(p.date), changeFrequency: 'monthly' as const, priority: 0.7 })),
   ];
 }

@@ -1,29 +1,20 @@
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export const metadata: Metadata = { title: 'Página no encontrada', robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center px-5 text-center">
-      <h1 className="text-6xl font-bold text-scale-accent mb-4">404</h1>
-      <h2 className="text-2xl font-semibold text-white mb-6">
-        Página no encontrada
-      </h2>
-      <p className="text-scale-muted mb-8 max-w-md">
-        Lo sentimos, la página que buscas no existe o ha sido movida.
-      </p>
-      <Link
-        href="/"
-        className="bg-[#03fa6e] hover:bg-[#02d65e] text-[#171810] font-semibold px-8 py-3 rounded-full transition-all duration-300 shadow-[0_0_15px_rgba(3,250,110,0.3)]"
-      >
-        Volver al Inicio
-      </Link>
-    </div>
+    <section className="sec tono-a tope">
+      <div className="w entra" style={{ minHeight: '46vh', display: 'grid', alignContent: 'center', justifyItems: 'start', gap: 22 }}>
+        <h1 className="ap">Esta página no existe</h1>
+        <p className="ap t2" style={{ fontSize: 21, maxWidth: '28em' }}>Puede que haya cambiado de dirección. Desde aquí llegas a lo más buscado.</p>
+        <div className="fila-bt ap">
+          <Link className="bt" href="/">Ir al inicio</Link>
+          <Link className="bt sv" href="/#servicios">Ver servicios</Link>
+          <Link className="bt sv" href="/blog">Leer el blog</Link>
+        </div>
+      </div>
+    </section>
   );
 }

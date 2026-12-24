@@ -1,13 +1,14 @@
-import { NextRequest } from 'next/server';
+import type { NextRequest } from 'next/server';
 
-const store = new Map<string, { count: number; resetAt: number }>();
-
+/** Límite por IP. Cada limitador lleva su propia cuenta (el chat no gasta la del formulario). */
 export function createRateLimiter(windowMs: number, maxRequests: number) {
+  const cuenta = new Map<string, { count: number; resetAt: number }>();
   return function check(ip: string): boolean {
     const now = Date.now();
-    const entry = store.get(ip);
+    if (cuenta.size > 5000) for (const [k, v] of cuenta) if (now > v.resetAt) cuenta.delete(k);
+    const entry = cuenta.get(ip);
     if (!entry || now > entry.resetAt) {
-      store.set(ip, { count: 1, resetAt: now + windowMs });
+      cuenta.set(ip, { count: 1, resetAt: now + windowMs });
       return true;
     }
     entry.count++;
@@ -16,13 +17,5 @@ export function createRateLimiter(windowMs: number, maxRequests: number) {
 }
 
 export function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get('x-forwarded-for');
-  if (forwarded) {
-    return forwarded.split(',')[0]?.trim() || 'unknown';
-  }
-  const realIp = req.headers.get('x-real-ip');
-  if (realIp) {
-    return realIp;
-  }
-  return 'unknown';
+  return req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown';
 }

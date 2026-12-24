@@ -4,7 +4,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 interface LeadData {
   id: string;
   name: string;
-  email: string;
+  email: string | null;
+  phone: string | null;
   company: string | null;
   service: string | null;
   message: string;
@@ -31,7 +32,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: lead, error: fetchError } = await supabase
     .from("leads")
-    .select("id, name, email, company, service, message")
+    .select("id, name, email, phone, company, service, message")
     .eq("id", recordId)
     .single();
 
@@ -44,7 +45,8 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    await sendConfirmationEmail(lead);
+    // Quien deja solo su WhatsApp no recibe correo de confirmación.
+    if (lead.email) await sendConfirmationEmail(lead);
     await sendNotificationEmail(lead);
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Unknown error";
@@ -56,7 +58,7 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  await logEvent(supabase, lead.id, "emailed", { to: lead.email });
+  await logEvent(supabase, lead.id, "emailed", { to: lead.email ?? "solo aviso interno" });
 
   return new Response(
     JSON.stringify({ success: true }),
@@ -68,8 +70,8 @@ async function sendConfirmationEmail(lead: LeadData) {
   const apiKey = Deno.env.get("RESEND_API_KEY");
   if (!apiKey) throw new Error("RESEND_API_KEY no configurada");
 
-  const from = Deno.env.get("RESEND_FROM_EMAIL") || "hola@scalesystems.com.ve";
-  const appUrl = Deno.env.get("APP_URL") || "https://scalesystems.com.ve";
+  const from = Deno.env.get("RESEND_FROM_EMAIL") || "contacto@resend.scalesystems.dev";
+  const appUrl = Deno.env.get("APP_URL") || "https://scalesystems.dev";
   const serviceLabel = getServiceLabel(lead.service);
 
   const html = buildConfirmationHtml({
@@ -86,7 +88,7 @@ async function sendConfirmationEmail(lead: LeadData) {
     },
     body: JSON.stringify({
       from,
-      to: [lead.email],
+      to: [lead.email!],
       subject: "Hemos recibido tu solicitud — Scale Systems",
       html,
     }),
@@ -103,8 +105,8 @@ async function sendNotificationEmail(lead: LeadData) {
   const apiKey = Deno.env.get("RESEND_API_KEY");
   if (!apiKey) throw new Error("RESEND_API_KEY no configurada");
 
-  const from = Deno.env.get("RESEND_FROM_EMAIL") || "hola@scalesystems.com.ve";
-  const to = Deno.env.get("RESEND_TO_EMAIL") || "ventas@scalesystems.com.ve";
+  const from = Deno.env.get("RESEND_FROM_EMAIL") || "contacto@resend.scalesystems.dev";
+  const to = Deno.env.get("RESEND_TO_EMAIL") || "ventas@scalesystems.dev";
 
   const html = buildNotificationHtml(lead);
 
@@ -160,7 +162,7 @@ function buildConfirmationHtml(params: {
           <tr>
             <td style="padding:40px 32px;text-align:center;">
               <img src="${params.appUrl}/logos/ScaleSystemsLogo250.png" alt="Scale Systems" width="180" style="display:block;margin:0 auto 24px;" />
-              <h1 style="color:#ffffff;font-size:24px;font-weight:700;margin:0 0 8px;">¡Hola, ${params.name}!</h1>
+              <h1 style="color:#ffffff;font-size:24px;font-weight:700;margin:0 0 8px;">¡Hola, ${escapeHtml(params.name)}!</h1>
               <p style="color:#a1a1aa;font-size:16px;line-height:1.6;margin:0 0 24px;">
                 Hemos recibido tu solicitud de presupuesto${params.service !== "No especificado" ? ` para <strong style="color:#03fa6e;">${params.service}</strong>` : ""}.
                 Nuestro equipo la revisara y te contactara en las proximas 24-48 horas.
@@ -178,7 +180,7 @@ function buildConfirmationHtml(params: {
               <p style="color:#53534a;font-size:13px;line-height:1.5;margin:0;">
                  Scale Systems — Automatizacion e IA para empresas<br>
                  Valencia, Venezuela<br>
-                <a href="mailto:hola@scalesystems.com.ve" style="color:#03fa6e;text-decoration:none;">hola@scalesystems.com.ve</a>
+                <a href="mailto:contacto@scalesystems.dev" style="color:#03fa6e;text-decoration:none;">contacto@scalesystems.dev</a>
               </p>
             </td>
           </tr>
@@ -221,13 +223,13 @@ function buildNotificationHtml(lead: LeadData): string {
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td width="120" style="color:#a1a1aa;font-size:14px;padding:8px 0;vertical-align:top;">Nombre</td>
-                  <td style="color:#ffffff;font-size:14px;padding:8px 0;"><strong>${lead.name}</strong></td>
+                  <td style="color:#ffffff;font-size:14px;padding:8px 0;"><strong>${escapeHtml(lead.name)}</strong></td>
                 </tr>
-                ${lead.company ? `<tr><td style="color:#a1a1aa;font-size:14px;padding:8px 0;vertical-align:top;">Empresa</td><td style="color:#ffffff;font-size:14px;padding:8px 0;">${lead.company}</td></tr>` : ""}
+                ${lead.company ? `<tr><td style="color:#a1a1aa;font-size:14px;padding:8px 0;vertical-align:top;">Empresa</td><td style="color:#ffffff;font-size:14px;padding:8px 0;">${escapeHtml(lead.company)}</td></tr>` : ""}
                 <tr>
-                  <td style="color:#a1a1aa;font-size:14px;padding:8px 0;vertical-align:top;">Email</td>
+                  <td style="color:#a1a1aa;font-size:14px;padding:8px 0;vertical-align:top;">Contacto</td>
                   <td style="color:#ffffff;font-size:14px;padding:8px 0;">
-                    <a href="mailto:${lead.email}" style="color:#03fa6e;text-decoration:none;">${lead.email}</a>
+                    ${lead.email ? `<a href="mailto:${escapeHtml(lead.email)}" style="color:#03fa6e;text-decoration:none;">${escapeHtml(lead.email)}</a>` : escapeHtml(lead.phone ?? "Sin contacto")}
                   </td>
                 </tr>
                 <tr>

@@ -51,9 +51,27 @@ function parseFrontmatter(raw: string): { frontmatter: Record<string, unknown>; 
   return { frontmatter, content: match[2].trim() };
 }
 
+/** Los diagramas de los artículos se dibujaron con la paleta anterior; aquí pasan a la actual. */
+const COLORES: [RegExp, string][] = [
+  [/#171810/gi, '#10131f'], [/#1f2017/gi, '#1a1f32'], [/#2a2c(1f|24)/gi, '#2b3352'], [/#a1a1aa/gi, '#bcc5d8'], [/#63635d/gi, '#a3aec4'],
+];
+const recolorea = (texto: string) => COLORES.reduce((t, [de, a]) => t.replace(de, a), texto);
+
+export function fecha(iso: string) {
+  return new Date(iso).toLocaleDateString('es-VE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
 const BLOG_DIR = path.join(process.cwd(), 'src', 'content', 'blog');
 
+let cache: BlogPost[] | undefined;
+
 function readAllPosts(): BlogPost[] {
+  // En desarrollo se relee siempre para ver los cambios al guardar.
+  if (cache && process.env.NODE_ENV === 'production') return cache;
+  return (cache = leeArticulos());
+}
+
+function leeArticulos(): BlogPost[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
 
   const files = fs.readdirSync(BLOG_DIR).filter(f => f.endsWith('.md'));
@@ -76,7 +94,7 @@ function readAllPosts(): BlogPost[] {
       ogImage: fm.ogImage,
       readingTime: fm.readingTime || '',
       relatedService: fm.relatedService || undefined,
-      content,
+      content: recolorea(content),
     });
   }
 

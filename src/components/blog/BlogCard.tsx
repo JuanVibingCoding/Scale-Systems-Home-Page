@@ -11,7 +11,7 @@ export default function BlogCard({ post, nivel = 2, pronto }: { post: BlogPost; 
       </div>
       <H>{post.title}</H>
       <p className="t2">{post.description}</p>
-      <small>{fecha(post.date)}{post.readingTime && `. ${post.readingTime}`}</small>
+      <small>{fecha(post.date)}. {post.readingTime}</small>
     </Link>
   );
 }

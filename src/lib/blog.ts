@@ -6,6 +6,8 @@ export interface BlogPost {
   title: string;
   description: string;
   date: string;
+  /** Última revisión del texto. Si no está, vale la fecha de publicación. */
+  updated: string;
   tags: string[];
   thumbnail?: string;
   featuredImage?: string;
@@ -19,8 +21,8 @@ interface Frontmatter {
   title: string;
   description: string;
   date: string;
+  updated?: string;
   tags: string[];
-  readingTime: string;
   thumbnail?: string;
   featuredImage?: string;
   ogImage?: string;
@@ -51,11 +53,11 @@ function parseFrontmatter(raw: string): { frontmatter: Record<string, unknown>; 
   return { frontmatter, content: match[2].trim() };
 }
 
-/** Los diagramas de los artículos se dibujaron con la paleta anterior; aquí pasan a la actual. */
-const COLORES: [RegExp, string][] = [
-  [/#171810/gi, '#10131f'], [/#1f2017/gi, '#1a1f32'], [/#2a2c(1f|24)/gi, '#2b3352'], [/#a1a1aa/gi, '#bcc5d8'], [/#63635d/gi, '#a3aec4'],
-];
-const recolorea = (texto: string) => COLORES.reduce((t, [de, a]) => t.replace(de, a), texto);
+/** Minutos de lectura según el largo real del texto (200 palabras por minuto). */
+function lectura(texto: string) {
+  const palabras = texto.replace(/<[^>]+>/g, ' ').split(/\s+/).filter((p) => /[\p{L}\d]/u.test(p)).length;
+  return `${Math.max(1, Math.round(palabras / 200))} min de lectura`;
+}
 
 export function fecha(iso: string) {
   return new Date(iso).toLocaleDateString('es-VE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -88,13 +90,14 @@ function leeArticulos(): BlogPost[] {
       title: fm.title || slug,
       description: fm.description || '',
       date: fm.date || '',
+      updated: fm.updated || fm.date || '',
       tags: Array.isArray(fm.tags) ? fm.tags : [],
       thumbnail: fm.thumbnail,
       featuredImage: fm.featuredImage,
       ogImage: fm.ogImage,
-      readingTime: fm.readingTime || '',
+      readingTime: lectura(content),
       relatedService: fm.relatedService || undefined,
-      content: recolorea(content),
+      content,
     });
   }
 

@@ -329,7 +329,26 @@
 .art blockquote a { color: #2438d6 !important }
 .art :not(pre) > code { background: var(--f2); border-radius: 7px; padding: 2px 7px; font-size: .9em }
 .art pre { background: #1a1f32; color: #f7f9fd; border-radius: 22px; padding: 22px 26px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px }
-.art svg { max-width: 100%; margin-block: 30px }
+/* Gráficos de los artículos: .g-pasos (secuencia), .g-vs (comparación) y .g-mapa (temas). Son texto real, se leen en el teléfono. */
+.art :is(.g-pasos, .g-vs, .g-mapa) { margin-block: 32px }
+.art :is(.g-pasos, .g-mapa, .g-vs ul) { list-style: none; padding: 0 }
+.art :is(.g-pasos, .g-mapa) li { margin: 0; font-size: 18px; line-height: 1.4 }
+.art :is(.g-pasos, .g-mapa) :is(b, span) { display: block }
+.art :is(.g-pasos, .g-mapa) b { font-size: 20px; font-weight: 700; line-height: 1.25 }
+.art :is(.g-pasos, .g-mapa) span { margin-top: 4px; color: var(--t2) }
+.g-pasos { counter-reset: paso; background: var(--f2); border-radius: 28px }
+.art ol.g-pasos { padding: 30px 32px }
+.g-pasos li { counter-increment: paso; position: relative; padding: 5px 0 26px 62px; min-height: 66px }
+.g-pasos li:last-child { padding-bottom: 0; min-height: 40px }
+.g-pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #2f49f5; color: #fff; font-weight: 700 }
+.g-pasos li:not(:last-child)::after { content: ''; position: absolute; left: 19px; top: 46px; bottom: 6px; width: 2px; background: #2f49f5; opacity: .35 }
+.g-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.g-vs > div { border-radius: 28px; padding: 28px 28px 30px; color: #10131f; background: #c3dcff }
+.g-vs > div + div { background: #e2f56e }
+.art .g-vs p { font-size: 23px; font-weight: 700; line-height: 1.2; margin-bottom: 12px }
+.art .g-vs li { margin: 0; padding: 11px 0; font-size: 18px; line-height: 1.35; border-top: 1px solid #10131f26 }
+.g-mapa { display: flex; flex-wrap: wrap; gap: 12px }
+.g-mapa li { flex: 1 1 210px; background: var(--f2); border-radius: 22px; padding: 20px 22px }
 .art img { border-radius: 24px }
 .art hr { border: 0; border-top: 1px solid var(--ln); margin-block: 44px }
 .art .rueda { overflow-x: auto }
@@ -424,6 +443,9 @@
   .notas { grid-template-columns: minmax(0, 1fr) }
   .art { width: calc(100% - 40px) }
   .art p, .art li { font-size: 18px }
+  .g-vs { grid-template-columns: 1fr }
+  .art ol.g-pasos { padding: 26px 22px }
+  .g-mapa li { flex-basis: 100% }
   .asis { inset: auto 0 0; width: 100%; height: min(680px, 92dvh); border-radius: 28px 28px 0 0 }
 }
 @media (min-width: 901px) and (max-width: 1140px) {

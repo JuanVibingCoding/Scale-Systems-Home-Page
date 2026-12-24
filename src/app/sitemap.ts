@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, changeFrequency: 'weekly', priority: 1 },
     ...SERVICIOS.map((s) => ({ url: `${SITE_URL}/servicio/${s.id}`, changeFrequency: 'monthly' as const, priority: 0.9 })),
-    { url: `${SITE_URL}/blog`, lastModified: posts[0] && new Date(posts[0].date), changeFrequency: 'weekly', priority: 0.8 },
-    ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date(p.date), changeFrequency: 'monthly' as const, priority: 0.7 })),
+    { url: `${SITE_URL}/blog`, lastModified: posts.length ? new Date(posts.map((p) => p.updated).sort().at(-1)!) : undefined, changeFrequency: 'weekly', priority: 0.8 },
+    ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date(p.updated), changeFrequency: 'monthly' as const, priority: 0.7 })),
   ];
 }

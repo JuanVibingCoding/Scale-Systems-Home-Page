@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 
 const PUERTO = 3177, FALSO = 3178;
 const filas = [], correos = [];
-let fallaDb = false, fallaCorreo = false, exigeCorreo = false;
+let fallaDb = false, fallaCorreo = false, exigeCorreo = false, cuelgaDb = false;
 
 const falso = createServer(async (req, res) => {
   let cuerpo = '';
@@ -21,6 +21,7 @@ const falso = createServer(async (req, res) => {
     correos.push(JSON.parse(cuerpo));
     return json(200, { id: 'x' });
   }
+  if (cuelgaDb) return; // nunca responde
   if (fallaDb) return json(500, { code: 'XX000', message: 'caída' });
   if (req.method === 'POST') {
     const f = JSON.parse(cuerpo);
@@ -68,6 +69,12 @@ try {
   r = await lead({ phone: '0412 555 0199' });
   es('solo WhatsApp sin la migración: el aviso llega igual', r.s === 200 && correos.length === 1 && correos[0].html.includes('no se pudo guardar'), { r, correos });
   exigeCorreo = false;
+
+  cuelgaDb = true; correos.length = 0;
+  const inicio = Date.now();
+  r = await lead({ email: 'lenta@correo.com' });
+  es('base que no responde: el aviso llega en menos de 6 s', r.s === 200 && correos.length === 2 && Date.now() - inicio < 6000, { r, ms: Date.now() - inicio, n: correos.length });
+  cuelgaDb = false;
 
   correos.length = 0;
   await lead({ email: 'malo@correo.com', name: '<img src=x onerror=1>', message: '<script>alert(1)</script>' });

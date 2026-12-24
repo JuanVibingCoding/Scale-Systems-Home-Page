@@ -1,6 +1,7 @@
 ---
-title: "IA para escribir textos de ventas: ejemplos de emails, webs, redes sociales y anuncios"
-description: "Aprende a usar inteligencia artificial para escribir copy que vende: plantillas por canal con prompts listos para copiar y pegar. Ejemplos para emails, landing pages, redes y anuncios."
+title: "Prompts para vender: plantillas para correo, redes y WhatsApp"
+description: "15 prompts listos para copiar y escribir textos de venta con IA: correos, páginas web, Instagram, anuncios de Google y Meta, y WhatsApp Business."
+respuesta: "Para que la IA escriba textos que vendan, dale cinco datos: rol, contexto, instrucción, formato y tono. Pide varias versiones y corrige la mejor. Aquí tienes plantillas listas para copiar, ordenadas por canal."
 date: "2026-07-17"
 updated: "2026-12-24"
 tags: ["Copywriting", "Inteligencia Artificial", "Ventas", "Marketing Digital", "Productividad"]
@@ -21,7 +22,7 @@ Acá te dejo plantillas listas para copiar y pegar, organizadas por canal de ven
 
 <ol class="g-pasos"><li><b>Captación</b> <span>Correo, página web, redes y anuncios.</span></li><li><b>Conversación</b> <span>WhatsApp Business.</span></li><li><b>Cierre</b> <span>La venta.</span></li></ol>
 
-## Emails de ventas con IA
+## Prompts para correos de venta
 
 El correo electrónico sigue siendo un canal económico y directo. Pero escribir un email que la gente abra, lea y responda es un arte. Con IA, es cuestión de dar la instrucción correcta.
 
@@ -78,9 +79,9 @@ Cierre: "¿Te parece si retomamos donde lo dejamos?"
 
 > **Tip:** Siempre pídele a la IA que escriba **3 versiones** del asunto. El asunto define si abren o no el correo.
 
-## Landing pages y páginas web con IA
+## Prompts para páginas web
 
-Las páginas web venden o no venden en los primeros segundos. El hero —ese primer bloque que ve el visitante— tiene que ser quirúrgico.
+Una [página web](/servicio/diseno-web) vende o no vende en los primeros segundos. El hero —ese primer bloque que ve el visitante— tiene que ser quirúrgico.
 
 ### Hero section para web
 
@@ -139,7 +140,7 @@ No agregues datos, cifras ni frases que no estén en el comentario. Mantén su f
 
 > **Importante:** Un testimonio solo sirve si es verdadero. Enséñale la versión final a tu cliente y publícala cuando la apruebe.
 
-## Redes sociales con IA
+## Prompts para Instagram y LinkedIn
 
 El problema de las redes es la cantidad de contenido que hay que producir. Un post para Instagram, otro para LinkedIn, historias... La IA te permite **crear una batería de contenido en una sola sentada**.
 
@@ -186,7 +187,7 @@ Debe comunicar: qué hacemos, para quién, y un resultado concreto.
 Tono: profesional pero cercano, para el mercado venezolano.
 ```
 
-## Anuncios pagados (Google Ads y Meta Ads) con IA
+## Prompts para anuncios de Google y Meta
 
 Los anuncios son donde más duele equivocarse porque cada clic cuesta plata. La IA no solo escribe más rápido, sino que puede generar **decenas de variantes** para probar cuál funciona mejor.
 
@@ -237,7 +238,7 @@ Máximo 80 caracteres para el titular, 100 para la descripción.
 Incluir un dato real que genere confianza: [número de clientes, años de experiencia o garantía].
 ```
 
-## WhatsApp Business con IA
+## Prompts para WhatsApp Business
 
 En Venezuela, [WhatsApp Business](https://business.whatsapp.com) es uno de los principales canales de venta. La IA puede ayudarte a estructurar mensajes que no espanten al cliente.
 
@@ -279,7 +280,7 @@ Tono: exclusivo, no desesperado. Que sientan que es un beneficio por ser cliente
 Incluye emojis estratégicos (no más de 2). Estilo venezolano.
 ```
 
-## Aplicación práctica: estructura tu prompt como un profesional
+## Cómo armar tu propio prompt
 
 El secreto para que la IA escriba textos que vendan no está en la herramienta, está en **cómo le pides lo que necesitas**. Todos los ejemplos de arriba siguen esta estructura:
 
@@ -296,6 +297,20 @@ El secreto para que la IA escriba textos que vendan no está en la herramienta, 
 Gasta 30 segundos extra en describirle el cliente ideal. Ahí está la diferencia entre un texto "meh" y uno que convierte.
 
 Si quieres automatizar todo este flujo —desde el copy hasta el envío— revisa nuestro servicio de [automatización de procesos con IA](/servicio/automatizacion).
+
+## Preguntas frecuentes
+
+### ¿Qué debe llevar un prompt para vender?
+
+Qué vendes, a quién, qué problema resuelve, en qué canal se va a publicar, cuánto debe medir y qué quieres que haga la persona al leerlo.
+
+### ¿Puedo publicar el texto de la IA tal como sale?
+
+Mejor no. Revisa los datos, quita frases genéricas y ajústalo a tu forma de hablar. La IA puede inventar cifras o beneficios que no ofreces.
+
+### ¿Se pueden enviar estos mensajes automáticamente?
+
+Sí. Con [automatización](/servicio/automatizacion) puedes enviar el mensaje correcto cuando un cliente escribe, deja un formulario o lleva tiempo sin comprar.
 
 ## Conclusión
 

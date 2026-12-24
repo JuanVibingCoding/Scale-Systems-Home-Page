@@ -1,6 +1,7 @@
 ---
-title: "OPC y el super-individuo: empresas de una sola persona con IA"
-description: "Qué es una OPC (One Person Company) y el super-individuo: personas que emprenden solas apalancadas con IA. Cómo prepararte para esta nueva forma de trabajar en Venezuela."
+title: "Empresa de una sola persona: cómo emprender con ayuda de la IA"
+description: "Qué es una OPC o empresa de una sola persona, qué tareas puedes delegar a la IA y cuatro pasos para emprender por tu cuenta en Venezuela."
+respuesta: "Una OPC (One Person Company) es una empresa que maneja una sola persona. Con IA y automatización puedes delegar respuestas, agenda, cobros y contenido, y quedarte con lo que requiere tu oficio y tu trato. Empieza por una tarea repetitiva y suma las demás poco a poco."
 date: "2026-07-13"
 updated: "2026-12-24"
 tags: ["Inteligencia Artificial", "Emprendimiento", "Super-individuo", "Venezuela", "Futuro del trabajo"]
@@ -16,7 +17,7 @@ Y detrás de esa sigla hay algo más grande: el **super-individuo**, una persona
 
 ---
 
-## ¿Qué es una OPC y un "super-individuo"?
+## ¿Qué es una empresa de una sola persona u OPC?
 
 Imagínate a alguien que, sentado en su casa en Caracas o en un café en Mérida, monta un negocio y lo maneja casi entero: vende, atiende clientes, diseña, cobra, lleva la contabilidad y publica en redes. Solo.
 
@@ -32,7 +33,7 @@ La idea de fondo sí sirve para cualquier negocio: la persona no "hace" todo ell
 
 ---
 
-## El que se quedó sin empleo y se volvió dueño
+## De quedarse sin empleo a tener su propio negocio
 
 Aquí viene la parte que más nos toca de cerca en Venezuela. Mucha gente está perdiendo su trabajo —por recortes, por cierres, por la economía— y en vez de salir a buscar otro empleo, está haciendo algo distinto: **emprende**.
 
@@ -50,7 +51,7 @@ Y sí, exige aprender. Pero nada de programar: hoy hablas con estas herramientas
 
 ---
 
-## Consejos para volverte un super-individuo
+## Cómo empezar una empresa de una sola persona
 
 <ol class="g-pasos"><li><b>Elige tu oficio</b> <span>Lo que ya sabes hacer bien es tu base.</span></li><li><b>Suma un asistente de IA</b> <span>Empieza con uno para lo repetitivo.</span></li><li><b>Automatiza lo aburrido</b> <span>Cobros, respuestas, agendas y reportes.</span></li><li><b>Crece a tu ritmo</b> <span>Más clientes con el mismo esfuerzo.</span></li></ol>
 
@@ -60,6 +61,20 @@ Pasos concretos para arrancar esta semana:
 2. **Prueba una herramienta conversacional.** Pídele que te ayude a redactar, organizar o responder clientes. Habla con ella como si fuera un compañero.
 3. **No lo hagas todo a la vez.** Empieza con una sola tarea de tu día. Cuando veas que funciona, sumas la siguiente.
 4. **Cuida lo humano.** Lo que requiere trato, empatía y decisiones de negocio quédatelo tú. Eso es lo que le da valor a tu marca personal.
+
+## Preguntas frecuentes
+
+### ¿Qué significa OPC?
+
+Son las siglas de One Person Company, una empresa de una sola persona. En algunos países es una figura legal; aquí la usamos para hablar de una forma de trabajar.
+
+### ¿Qué necesito para emprender solo?
+
+Un oficio que ya domines, una forma de que te encuentren, como una [página web](/servicio/diseno-web), y un canal ordenado para atender, como WhatsApp Business.
+
+### ¿Qué tareas puedo delegar a la IA si trabajo solo?
+
+Las respuestas repetidas con un [chatbot](/servicio/chatbots), los recordatorios de citas, los borradores de contenido y el seguimiento a clientes.
 
 ---
 

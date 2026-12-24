@@ -1,6 +1,7 @@
 ---
-title: "Agentes de IA: qué son y cuándo usarlos en tu negocio"
-description: "Qué son los agentes de inteligencia artificial, en qué se diferencian de un chatbot y cuándo usarlos para vender más y atender mejor en Venezuela."
+title: "Agente de IA o chatbot: diferencias y cuál usar en tu negocio"
+description: "Un chatbot responde, un agente de IA además ejecuta tareas. Mira las diferencias, cuándo conviene cada uno y cómo empezar en un negocio en Venezuela."
+respuesta: "Un chatbot responde preguntas dentro de un guion. Un agente de IA entiende lo que pide el cliente, consulta tus datos y ejecuta la tarea: cotiza, agenda o cobra. Si solo necesitas responder dudas repetidas, basta un chatbot; si la conversación debe terminar en una acción, te conviene un agente."
 date: "2026-08-12"
 updated: "2026-12-24"
 tags: ["Agentes de IA", "Inteligencia Artificial", "Automatización", "Venezuela"]
@@ -46,7 +47,7 @@ Piensa en un agente como un empleado digital al que le das una instrucción ("at
 
 ---
 
-## Qué puede hacer un agente por tu negocio
+## Para qué sirve un agente de IA en un negocio
 
 Estos son los casos donde un agente de IA rinde más en el contexto venezolano:
 
@@ -68,7 +69,7 @@ Mientras tú atiendes a un cliente en persona, el agente responde varios chats p
 
 ---
 
-## Cuándo usar un agente (y cuándo NO)
+## Cuándo usar un agente de IA (y cuándo no)
 
 Aquí viene la parte que casi nadie te dice: **un agente de IA no es para todo**.
 
@@ -87,7 +88,7 @@ La regla de oro: usa el agente para lo **repetible y medible**, y deja al humano
 
 ---
 
-## Cuánto cuesta y cómo no perder la cuenta
+## Cuánto cuesta un agente de IA
 
 Un agente de IA se sostiene sobre un modelo de lenguaje, y eso se cobra por uso (tokens). La buena noticia: con un modelo económico, una conversación típica suele costar centavos de dólar. El problema no es el costo por conversación, sino dejar el agente "suelto" sin límites: que responda mil veces lo mismo, que se enrede en un bucle, o que haga llamadas a herramientas que no necesitas.
 
@@ -109,6 +110,24 @@ Y estos son los pasos concretos para arrancar con buen pie:
 4. **Ponle límites y un humano detrás.** Tope de gasto, lista de herramientas permitidas y supervisión de lo que no cerró. Lánzalo una semana en modo "sombra" antes de soltarlo.
 
 Si no quieres montar el experimento solo, nuestro [servicio de chatbots](/servicio/chatbots) y de [automatización](/servicio/automatizacion) están pensados exactamente para esto: agentes con datos reales, límites claros y supervisión humana.
+
+## Preguntas frecuentes
+
+### ¿Cuál es la diferencia entre un chatbot y un agente de IA?
+
+El chatbot sigue un guion y responde. El agente persigue un objetivo: consulta tu inventario, tus precios o tu calendario y completa la tarea.
+
+### ¿Cuánto cuesta un chatbot con IA para WhatsApp?
+
+En Scale Systems, los [chatbots con IA](/servicio/chatbots) cuestan desde $97 al mes, con WhatsApp y hasta 1.000 conversaciones.
+
+### ¿Cuánto tarda en estar listo?
+
+De 2 a 3 semanas en promedio, con diagnóstico, entrenamiento, integración y lanzamiento.
+
+### ¿Un agente de IA reemplaza a mis vendedores?
+
+No. Se encarga de lo repetitivo y pasa a una persona los casos delicados o las negociaciones importantes.
 
 ---
 

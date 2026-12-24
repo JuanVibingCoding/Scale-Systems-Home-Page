@@ -1,6 +1,7 @@
 ---
-title: "Basura entra, basura sale: cómo alimentar a la IA de tu negocio"
-description: "¿Sientes que la IA te responde puras alucinaciones? Evita el 'garbage in, garbage out' con ingeniería de prompts y datos limpios en tu negocio."
+title: "Cómo escribir un buen prompt: guía con ejemplos para negocios"
+description: "Aprende a escribir un buen prompt con rol, contexto, tarea y restricciones, y a ordenar tus datos para que la IA te dé respuestas que sirvan."
+respuesta: "Un buen prompt tiene cuatro partes: rol, contexto, tarea y restricciones. Dile a la IA quién debe ser, explícale la situación, pide algo concreto y ponle límites. Y antes, ordena tus datos: si entra basura, sale basura."
 date: "2026-07-11"
 updated: "2026-12-24"
 tags: ["Inteligencia Artificial", "Prompts", "Calidad de Datos", "Venezuela", "Pymes"]
@@ -46,7 +47,7 @@ Si no sabes por dónde empezar a organizar los datos de tu empresa, te recomenda
 
 ---
 
-## 2. Ingeniería de Prompts: Instrucciones como para un pasante
+## 2. Cómo escribir un buen prompt: los 4 ingredientes
 
 Mucha gente cree que "ingeniería de prompts" es una carrera científica supercompleja. La realidad es mucho más sencilla: **es el arte de darle instrucciones claras a la computadora**. 
 
@@ -61,7 +62,7 @@ Un buen prompt suele tener cuatro ingredientes. Si quieres profundizar, Google p
 
 ---
 
-## Aplicación práctica: El antes y el después
+## Ejemplo de prompt: antes y después
 
 Vamos a ver un ejemplo de cómo cambia el resultado de la IA cuando pasamos de un prompt "basura" a un prompt de "calidad".
 
@@ -89,6 +90,20 @@ Como no tiene detalles, inventará cosas. Puede redactar un correo larguísimo y
 **¿El resultado?** 
 Un mensaje honesto y directo, que Carlos entiende porque conecta con su día a día. Léelo antes de enviarlo, corrige lo que haga falta y listo.
 
+## Preguntas frecuentes
+
+### ¿Qué es un prompt?
+
+Es la instrucción que le escribes a una inteligencia artificial. Mientras más clara y completa sea, más útil es la respuesta.
+
+### ¿Por qué la IA inventa datos?
+
+Porque predice el texto más probable y no comprueba si es cierto. Se reduce dándole la información correcta y pidiéndole que diga cuando no sabe algo. Aun así, revisa siempre cifras, fechas y nombres.
+
+### ¿Sirve el mismo prompt para cualquier IA?
+
+Sí, en general. La estructura de rol, contexto, tarea y restricciones funciona en los asistentes más conocidos, aunque el resultado cambie un poco.
+
 ---
 
 ## Conclusión: El secreto está en tus manos
@@ -100,6 +115,6 @@ Recuerda estos tres puntos clave:
 - **Limpia antes de usar:** Organiza tu información clave (clientes, productos, plantillas de respuesta) antes de conectarla con cualquier herramienta de automatización.
 - **Sé específico:** Dedica dos minutos extras a estructurar tus prompts con Rol, Contexto, Tarea y Restricciones. Te ahorrarás correcciones después.
 
-En **Scale Systems** nos especializamos en hacer que la IA trabaje para ti sin complicaciones. Te ayudamos a estructurar tus datos, automatizar tus flujos de trabajo y crear agentes personalizados que hablen como tu negocio y entiendan de verdad a tus clientes venezolanos.
+En **Scale Systems** nos especializamos en hacer que la IA trabaje para ti sin complicaciones. Te ayudamos a [automatizar tus procesos](/servicio/automatizacion) y a crear [chatbots](/servicio/chatbots) que hablen como tu negocio y entiendan de verdad a tus clientes venezolanos.
 
 ¿Quieres dejar de pelear con la IA? [Escríbenos a través de nuestro formulario de contacto](/#contacto) y conversemos sobre cómo podemos automatizar los procesos de tu negocio de forma inteligente y sin dolores de cabeza.

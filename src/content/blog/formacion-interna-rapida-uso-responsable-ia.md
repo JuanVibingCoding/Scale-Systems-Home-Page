@@ -1,6 +1,7 @@
 ---
-title: "Formación rápida en IA responsable para tu equipo"
-description: "Guía práctica para capacitar a tu equipo en el uso responsable de inteligencia artificial en una semana. Protege tus datos y aprovecha la IA sin riesgos en tu empresa en Venezuela."
+title: "Cómo capacitar a tu equipo en IA: plan de 5 días"
+description: "Un plan de capacitación en inteligencia artificial de media hora al día: qué enseñar, qué datos no compartir y cómo verificar lo que responde."
+respuesta: "Puedes darle a tu equipo una base en IA en cinco sesiones de 30 minutos: qué es y qué no, qué datos se pueden compartir, cómo escribir instrucciones, cómo verificar los resultados y un cierre con dudas. Lo más importante es la regla de los datos: nada de clientes ni finanzas en herramientas gratuitas."
 date: "2026-07-14"
 updated: "2026-12-24"
 tags: ["Inteligencia Artificial", "Capacitación", "Equipos", "Venezuela", "Productividad"]
@@ -16,7 +17,7 @@ En Venezuela, donde muchas empresas tienen equipos pequeños y recursos limitado
 
 ---
 
-## Por qué esto importa ya mismo
+## Los riesgos de usar IA sin capacitación
 
 El [AI Index de Stanford](https://hai.stanford.edu/ai-index) de 2026 recoge que el 88% de las organizaciones consultadas ya usa IA en alguna función. En Venezuela, la [encuesta UCAB-Mercer 2025](https://elucabista.com/2025/05/29/encuesta-ucab-mercer-2025-avanza-el-uso-de-la-inteligencia-artificial-en-gestion-del-talento-humano-en-venezuela/) encontró que el 51% de las empresas consultadas tiene políticas para usarla en la gestión de su personal. La otra mitad todavía no.
 
@@ -53,7 +54,7 @@ La IA no sabe cuándo está equivocada. Por eso, cada miembro de tu equipo neces
 
 **Ejercicio práctico:** pídeles que le pidan a un asistente de IA que les dé información sobre un tema que dominan (ej: las tasas del BCV, procesos de importación, requisitos del IVA en Venezuela). Luego que comparen lo que dijo con lo que ellos saben. Es probable que encuentren errores. Esa es la primera lección.
 
-## 4. El plan de capacitación exprés (una semana)
+## 4. Plan de capacitación en IA: 5 días
 
 <ol class="g-pasos"><li><b>Qué es la IA y qué no</b> <span>Día 1, 30 minutos</span></li><li><b>Qué datos se pueden compartir</b> <span>Día 2, 30 minutos</span></li><li><b>Cómo escribir instrucciones claras</b> <span>Día 3, 30 minutos</span></li><li><b>Cómo verificar los resultados</b> <span>Día 4, 30 minutos</span></li><li><b>Dudas y cierre</b> <span>Día 5, 30 minutos</span></li></ol>
 
@@ -74,7 +75,7 @@ Responde dudas. Entrega una **guía de una hoja** con: (1) lo que pueden hacer, 
 
 ---
 
-## 5. La guía de una hoja que todo equipo necesita
+## 5. Ejemplo de política de uso de IA en una hoja
 
 Imprime esto y pégalo donde todos lo vean:
 
@@ -92,6 +93,20 @@ Imprime esto y pégalo donde todos lo vean:
 
 Si además quieres controlar el gasto mientras tu equipo prueba, revisa [cómo implementar IA sin arruinarte pagando tokens](/blog/como-implementar-ia-sin-arruinarte-pagando-tokens).
 
+## Preguntas frecuentes
+
+### ¿Qué datos no debo poner en una IA gratuita?
+
+Nombres completos, cédulas, direcciones, datos bancarios, información financiera de la empresa ni secretos comerciales. Usa datos ficticios para practicar.
+
+### ¿Cuánto tarda en capacitarse un equipo?
+
+Con media hora al día, en cinco días tienes una base. Después conviene repasar una vez al mes hasta que sea costumbre.
+
+### ¿Hace falta una política de uso de IA?
+
+Sí, aunque sea de una página. Debe decir para qué se puede usar, qué no se puede compartir y a quién preguntar en caso de duda.
+
 ---
 
 ## Conclusión
@@ -101,4 +116,4 @@ Si además quieres controlar el gasto mientras tu equipo prueba, revisa [cómo i
 - Una guía de una hoja + media hora al día por 5 días es suficiente para empezar.
 - Repite la formación cada mes al principio, hasta que el uso responsable sea automático.
 
-En **Scale Systems** montamos chatbots y automatizaciones con límites claros sobre qué datos usan y cuándo interviene una persona. **¿Quieres usar IA con tus clientes sin exponer sus datos?** [Contáctanos](/#contacto) y lo revisamos contigo.
+En **Scale Systems** montamos [chatbots](/servicio/chatbots) y [automatizaciones](/servicio/automatizacion) con límites claros sobre qué datos usan y cuándo interviene una persona. **¿Quieres usar IA con tus clientes sin exponer sus datos?** [Contáctanos](/#contacto) y lo revisamos contigo.

@@ -1,6 +1,7 @@
 ---
-title: "Mapa de procesos de marketing que puedes automatizar con IA"
-description: "Guía completa para automatizar los procesos de marketing de tu empresa en Venezuela con inteligencia artificial. Ahorra tiempo, reduce costos y escala tus resultados."
+title: "Automatización de marketing con IA: 7 procesos para empezar"
+description: "Contenido, correo, redes, WhatsApp, clientes potenciales, reportes y retención: qué puedes automatizar en tu marketing y un plan de cuatro semanas."
+respuesta: "Puedes automatizar siete procesos de marketing: contenido, correo, redes sociales, atención por WhatsApp, clasificación de clientes potenciales, reportes y retención. Para un negocio en Venezuela, lo más práctico es empezar por las preguntas frecuentes de WhatsApp."
 date: "2026-07-15"
 updated: "2026-12-24"
 tags: ["Marketing", "Automatización", "Inteligencia Artificial", "Venezuela", "Emprendimiento"]
@@ -22,7 +23,7 @@ Porque acá el mercadeo es cuesta arriba: presupuestos ajustados, equipos peque�
 
 ---
 
-## Mapa de procesos de marketing automatizables con IA
+## Los 7 procesos de marketing que puedes automatizar
 
 <ul class="g-mapa"><li><b>Contenido</b> <span>Textos, publicaciones y guiones.</span></li><li><b>Correo</b> <span>Secuencias y segmentación.</span></li><li><b>Redes sociales</b> <span>Programación y respuestas.</span></li><li><b>Chatbots</b> <span>Atención en WhatsApp a cualquier hora.</span></li><li><b>Clientes potenciales</b> <span>Saber a quién llamar primero.</span></li><li><b>Reportes</b> <span>Resultados sin armar un Excel.</span></li><li><b>Retención</b> <span>Avisar cuando un cliente se enfría.</span></li></ul>
 
@@ -93,6 +94,20 @@ No intentes automatizar todo de golpe. Sigue esta ruta:
 
 Si quieres ver una visión más amplia de qué procesos enteros puedes eliminar de tu día a día, mira nuestra guía de [5 procesos que toda empresa en Venezuela debe automatizar](/blog/5-procesos-que-toda-empresa-en-venezuela-debe-automatizar).
 
+## Preguntas frecuentes
+
+### ¿Qué es la automatización de marketing?
+
+Es dejar que un sistema haga las tareas repetidas: enviar un mensaje de bienvenida, dar seguimiento, clasificar contactos o armar el reporte de la semana.
+
+### ¿Qué parte del marketing no conviene automatizar?
+
+La estrategia, la relación con clientes importantes y la respuesta a reclamos delicados. Ahí hace falta una persona.
+
+### ¿Necesito una página web para automatizar mi marketing?
+
+No es obligatoria, pero ayuda mucho. Una [página web](/servicio/diseno-web) te permite captar datos, medir visitas y conectar formularios con tu WhatsApp y tu CRM.
+
 ---
 
 ## Conclusión
@@ -102,4 +117,4 @@ Si quieres ver una visión más amplia de qué procesos enteros puedes eliminar 
 - WhatsApp + IA es la combinación más potente para el mercado venezolano hoy.
 - Las herramientas para arrancar son accesibles y muchas tienen capas gratuitas.
 
-En **Scale Systems** ponemos el chatbot y conectamos tu WhatsApp, tu correo, tu CRM y tu página, para que ningún cliente se quede sin respuesta ni seguimiento. **¿Listo para automatizar tu marketing?** [Contáctanos](/#contacto) y armamos el mapa juntos.
+En **Scale Systems** ponemos el chatbot y [conectamos](/servicio/automatizacion) tu WhatsApp, tu correo, tu CRM y tu página, para que ningún cliente se quede sin respuesta ni seguimiento. **¿Listo para automatizar tu marketing?** [Contáctanos](/#contacto) y armamos el mapa juntos.

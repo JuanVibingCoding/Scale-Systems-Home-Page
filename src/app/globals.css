@@ -314,6 +314,7 @@
 .pags [aria-current] { background: var(--nb); color: var(--nt); border-radius: 13px }
 .art { width: min(740px, 100% - 48px); margin-inline: auto; overflow-wrap: break-word }
 .art > * + * { margin-top: 22px }
+.corta { width: min(740px, 100% - 48px); margin: 0 auto 40px; background: #e2f56e; color: #10131f; border-radius: 28px; padding: 26px 30px; font-size: 20px; line-height: 1.5 }
 .art h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.1; margin-top: 56px }
 .art h3 { font-size: 25px; margin-top: 38px }
 .art h4 { font-size: 20px; font-weight: 700; margin-top: 30px }
@@ -441,7 +442,8 @@
   .tabla tr { display: block; border-top: 1px solid var(--ln); padding: 14px 0 }
   .tabla tbody th, .tabla td { display: block; width: auto; border: 0; padding: 3px 0 }
   .notas { grid-template-columns: minmax(0, 1fr) }
-  .art { width: calc(100% - 40px) }
+  .art, .corta { width: calc(100% - 40px) }
+  .corta { font-size: 18px; padding: 22px 24px }
   .art p, .art li { font-size: 18px }
   .g-vs { grid-template-columns: 1fr }
   .art ol.g-pasos { padding: 26px 22px }

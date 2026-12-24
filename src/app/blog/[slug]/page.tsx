@@ -59,6 +59,7 @@ export default async function BlogPostPage({ params }: Props) {
     '@graph': [
       { '@type': 'BreadcrumbList', itemListElement: [['Inicio', SITE_URL], ['Blog', `${SITE_URL}/blog`], [post.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
       { '@type': 'BlogPosting', headline: post.title, description: post.description, datePublished: post.date, dateModified: post.updated, inLanguage: 'es-VE', mainEntityOfPage: url, image: post.featuredImage ? new URL(post.featuredImage, SITE_URL).href : `${SITE_URL}/og.png`, author: { '@id': `${SITE_URL}/#negocio` }, publisher: { '@id': `${SITE_URL}/#negocio` } },
+      ...(post.preguntas.length ? [{ '@type': 'FAQPage', mainEntity: post.preguntas.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
     ],
   };
 
@@ -80,6 +81,7 @@ export default async function BlogPostPage({ params }: Props) {
       </header>
 
       <div className="sec tono-b">
+        {post.respuesta && <p className="corta"><strong>En pocas palabras.</strong> {post.respuesta}</p>}
         <div className="art"><ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSlug]} components={componentes}>{post.content}</ReactMarkdown></div>
         {servicio && (
           <aside className={`tl fijo ${servicio.color}`} style={{ width: 'min(740px, 100% - 40px)', margin: '64px auto 0' }} aria-label="Servicio relacionado">

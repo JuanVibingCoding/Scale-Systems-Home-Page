@@ -14,6 +14,10 @@ export interface BlogPost {
   ogImage?: string;
   readingTime: string;
   relatedService?: string;
+  /** Respuesta corta que abre el artículo: la que Google y los asistentes pueden citar. */
+  respuesta?: string;
+  /** Sale sola de la sección «## Preguntas frecuentes» del texto. */
+  preguntas: { q: string; a: string }[];
   content: string;
 }
 
@@ -27,6 +31,7 @@ interface Frontmatter {
   featuredImage?: string;
   ogImage?: string;
   relatedService?: string;
+  respuesta?: string;
 }
 
 function parseFrontmatter(raw: string): { frontmatter: Record<string, unknown>; content: string } {
@@ -57,6 +62,15 @@ function parseFrontmatter(raw: string): { frontmatter: Record<string, unknown>; 
 function lectura(texto: string) {
   const palabras = texto.replace(/<[^>]+>/g, ' ').split(/\s+/).filter((p) => /[\p{L}\d]/u.test(p)).length;
   return `${Math.max(1, Math.round(palabras / 200))} min de lectura`;
+}
+
+/** Cada «### pregunta» de la sección de preguntas frecuentes, con su respuesta sin formato. */
+function preguntas(texto: string) {
+  const seccion = texto.split(/^## Preguntas frecuentes$/m)[1]?.split(/^(?:## |---$)/m)[0] ?? '';
+  return seccion.split(/^### /m).slice(1).map((bloque) => {
+    const [q, ...resto] = bloque.trim().split('\n');
+    return { q, a: resto.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '').trim() };
+  });
 }
 
 export function fecha(iso: string) {
@@ -97,6 +111,8 @@ function leeArticulos(): BlogPost[] {
       ogImage: fm.ogImage,
       readingTime: lectura(content),
       relatedService: fm.relatedService || undefined,
+      respuesta: fm.respuesta,
+      preguntas: preguntas(content),
       content,
     });
   }

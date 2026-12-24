@@ -1,6 +1,7 @@
 ---
-title: "Mitos y verdades de la IA: lo que todo empresario venezolano necesita saber"
-description: "¿La IA reemplazará tu empleo? ¿Es solo una moda? ¿Sirve solo para grandes empresas? Separamos mitos de realidades con fuentes que puedes consultar."
+title: "5 mitos y verdades de la inteligencia artificial en los negocios"
+description: "¿La IA quita empleos, es una moda o solo sirve para empresas grandes? Cinco mitos y verdades de la inteligencia artificial, con fuentes."
+respuesta: "Los cinco mitos más comunes dicen que la IA reemplaza todos los empleos, que es una moda, que solo sirve para empresas grandes, que no es confiable y que es carísima. La realidad: automatiza tareas, ya se usa en la mayoría de las organizaciones, se puede empezar en pequeño y necesita supervisión humana."
 date: "2026-07-08"
 updated: "2026-12-24"
 tags: ["Inteligencia Artificial", "Mitos", "Automatización", "Venezuela", "Empresas"]
@@ -100,13 +101,13 @@ Ese es todo el ciclo. No necesitas contratar a un científico de datos ni compra
 
 ---
 
-## El panorama completo
+## Resumen: mitos y realidades
 
 <div class="g-vs"><div><p>Mito</p><ul><li>Reemplaza todos los empleos</li><li>Es una moda pasajera</li><li>Solo sirve para empresas grandes</li><li>Alucina, así que no sirve</li><li>Es carísima y tarda meses</li></ul></div><div><p>Realidad</p><ul><li>Automatiza tareas</li><li>La mayoría de las organizaciones ya la usa</li><li>Puedes empezar con un caso pequeño</li><li>Sirve con supervisión humana</li><li>Una prueba se hace en una semana</li></ul></div></div>
 
 ---
 
-## Aplicación práctica: cómo separar mitos de realidades por ti mismo
+## Cómo comprobarlo por ti mismo
 
 No necesitas creerme a mí ni a nadie. Aquí tienes tres pasos concretos para formar tu propio criterio:
 
@@ -123,6 +124,20 @@ Cuando escuches una afirmación sobre IA, pregúntate: ¿quién lo dice? ¿Tiene
 ### Paso 3: Empieza con un piloto concreto
 Elige una tarea repetitiva que odies hacer. Automatízala con una herramienta gratuita durante una semana. Mide cuánto tiempo ahorraste. Si funciona, escala. Si no, aprendiste algo gratis.
 
+## Preguntas frecuentes
+
+### ¿La inteligencia artificial es confiable?
+
+Es útil, pero se equivoca y a veces inventa. Úsala para borradores y tareas repetidas, y deja que una persona revise lo importante.
+
+### ¿La IA sirve para un negocio pequeño?
+
+Sí. Un negocio pequeño puede empezar con una herramienta gratuita o con un [chatbot para WhatsApp](/servicio/chatbots) que responda lo que más le preguntan.
+
+### ¿Cuánto se tarda en implementar IA?
+
+Una prueba sencilla se hace en una semana. Un chatbot conectado a tu negocio toma de 2 a 3 semanas en promedio.
+
 ---
 
 ## Conclusión
@@ -134,6 +149,6 @@ La inteligencia artificial no es magia ni es humo. Es una herramienta real que e
 - No necesitas ser Google ni gastar miles de dólares: con herramientas gratuitas puedes tener un piloto funcional en una semana
 - La mejor fuente de información sobre IA eres tú mismo probándola —dedica 10 minutos hoy a experimentar
 
-En **Scale Systems** ayudamos a empresas venezolanas a separar los mitos de las realidades de la IA. Empezamos por un proceso concreto y te decimos con franqueza si vale la pena automatizarlo.
+En **Scale Systems** ayudamos a empresas venezolanas a separar los mitos de las realidades de la IA. Empezamos por un proceso concreto y te decimos con franqueza si vale la pena [automatizarlo](/servicio/automatizacion).
 
 **¿Listo para dejar los mitos atrás y empezar a probar?** [Pide un diagnóstico gratis](/#contacto) y te ayudamos a dar el primer paso real.

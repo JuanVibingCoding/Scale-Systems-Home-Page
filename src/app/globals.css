@@ -349,7 +349,21 @@
 .art .g-vs p { font-size: 23px; font-weight: 700; line-height: 1.2; margin-bottom: 12px }
 .art .g-vs li { margin: 0; padding: 11px 0; font-size: 18px; line-height: 1.35; border-top: 1px solid #10131f26 }
 .g-mapa { display: flex; flex-wrap: wrap; gap: 12px }
-.g-mapa li { flex: 1 1 210px; background: var(--f2); border-radius: 22px; padding: 20px 22px }
+.g-mapa li { flex: 1 1 210px; border-radius: 22px; padding: 22px 24px 24px; background: #c3dcff; color: #10131f }
+.g-mapa li:nth-child(3n + 2) { background: #e2f56e }
+.g-mapa li:nth-child(3n) { background: #2f49f5; color: #fff }
+.art .g-mapa span { color: inherit; opacity: .9 }
+/* Con espacio, los pasos se vuelven un flujo horizontal de tarjetas unidas por flechas. */
+@media (min-width: 1000px) {
+  .art ol.g-pasos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 30px; width: 900px; margin-inline: -80px; padding: 26px }
+  .art ol.g-pasos li { background: #fff; color: #10131f; border-radius: 22px; padding: 18px 16px 20px; min-height: 0; font-size: 16px }
+  .art ol.g-pasos b { font-size: 18px }
+  .art ol.g-pasos span { color: #4b5468 }
+  .art ol.g-pasos li:last-child { background: #e2f56e }
+  .g-pasos li::before { position: static; margin-bottom: 14px }
+  .g-pasos li:last-child::before { background: #10131f }
+  .g-pasos li:not(:last-child)::after { left: calc(100% + 5px); top: calc(50% - 10px); bottom: auto; width: 20px; height: 20px; opacity: 1; clip-path: polygon(0 42%, 58% 42%, 58% 15%, 100% 50%, 58% 85%, 58% 58%, 0 58%) }
+}
 .art img { border-radius: 24px }
 .art hr { border: 0; border-top: 1px solid var(--ln); margin-block: 44px }
 .art .rueda { overflow-x: auto }

@@ -56,7 +56,7 @@ La IA no sabe cuándo está equivocada. Por eso, cada miembro de tu equipo neces
 
 ## 4. Plan de capacitación en IA: 5 días
 
-<ol class="g-pasos"><li><b>Qué es la IA y qué no</b> <span>Día 1, 30 minutos</span></li><li><b>Qué datos se pueden compartir</b> <span>Día 2, 30 minutos</span></li><li><b>Cómo escribir instrucciones claras</b> <span>Día 3, 30 minutos</span></li><li><b>Cómo verificar los resultados</b> <span>Día 4, 30 minutos</span></li><li><b>Dudas y cierre</b> <span>Día 5, 30 minutos</span></li></ol>
+<ol class="g-pasos"><li><b>Qué es la IA y qué no</b> <span>Día 1</span></li><li><b>Qué datos se pueden compartir</b> <span>Día 2</span></li><li><b>Cómo escribir instrucciones claras</b> <span>Día 3</span></li><li><b>Cómo verificar los resultados</b> <span>Día 4</span></li><li><b>Dudas y cierre</b> <span>Día 5</span></li></ol>
 
 ### Día 1 — Conceptos básicos (30 min)
 Qué es IA, qué no, qué puede y qué no puede hacer. Ejemplos concretos de su negocio. Sin tecnicismos. Explica el concepto de "alucinación" con ejemplos reales.

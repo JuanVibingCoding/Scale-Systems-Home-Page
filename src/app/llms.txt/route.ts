@@ -1,6 +1,6 @@
 import { getAllPosts } from '@/lib/blog';
 import { PREGUNTAS_INICIO, SERVICIO } from '@/content/servicios';
-import { CIUDAD, CORREO, NOMBRE, PLANES, SERVICIOS, SITE_URL, TELEFONO } from '@/lib/sitio';
+import { CIUDAD, CORREO, NOMBRE, SERVICIOS, SITE_URL, TELEFONO } from '@/lib/sitio';
 
 export const dynamic = 'force-static';
 
@@ -18,7 +18,8 @@ ${SERVICIOS.map((s) => `- [${s.nombre}](${SITE_URL}/servicio/${s.id}): ${SERVICI
 
 - Diseño web: por proyecto.
 - Automatización: por proyecto.
-${PLANES.map((p) => `- Chatbot ${p.nombre}: ${p.precio}${p.mes ? ' al mes (USD)' : ''}. ${p.lista.join(', ')}.`).join('\n')}
+- Chatbots con IA: según diagnóstico. Depende de cuántos mensajes recibe el negocio y de lo que deba hacer el chatbot.
+- El diagnóstico es gratis.
 
 ## Contacto
 

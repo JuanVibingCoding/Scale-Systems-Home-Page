@@ -11,7 +11,7 @@ export const PROCESOS: { etapas: Par[]; plazo: string }[] = [
 
 export const PREGUNTAS_INICIO: Pregunta[] = [
   { q: '¿Qué es Scale Systems?', a: 'Scale Systems es una agencia de Valencia, Venezuela. Hace páginas web, automatización de procesos y chatbots con IA para negocios de Venezuela. El equipo suma más de 25 años haciendo páginas web.' },
-  { q: '¿Cuánto cuestan sus servicios?', a: 'Los chatbots con IA cuestan desde $97 al mes. Las páginas web y la automatización se cobran por proyecto. El diagnóstico es gratis y sales con una propuesta concreta.' },
+  { q: '¿Cuánto cuestan sus servicios?', a: 'Depende de lo que necesites. Las páginas web y la automatización se cobran por proyecto. El precio de un chatbot depende de cuánto te escriben y de lo que deba hacer. El diagnóstico es gratis y sales con una propuesta concreta.' },
   { q: 'Ya tengo Instagram. ¿Necesito una página?', a: 'Las redes sirven para que te conozcan. Una página te da control sobre tus datos, tu diseño y la forma de comprar, sin depender del algoritmo.' },
   { q: 'Mi página no trae clientes. ¿Qué harían?', a: 'Empezamos con una auditoría de velocidad, experiencia y estructura. Después rediseñamos sobre lo que ya funciona.' },
   { q: '¿Tengo que cambiar mis herramientas?', a: 'No necesariamente. Conectamos las que ya usas y solo recomendamos cambiar una cuando no se puede integrar.' },
@@ -96,11 +96,11 @@ export const SERVICIO: Record<string, Servicio> = {
     ],
   },
   chatbots: {
-    meta: { titulo: 'Chatbots con IA para WhatsApp en Venezuela', descripcion: 'Chatbots con inteligencia artificial entrenados con tu negocio. Responden, agendan y toman pedidos en WhatsApp, Instagram y tu página a cualquier hora. Desde $97 al mes.' },
+    meta: { titulo: 'Chatbots con IA para WhatsApp en Venezuela', descripcion: 'Chatbots con inteligencia artificial entrenados con tu negocio. Responden, agendan y toman pedidos en WhatsApp, Instagram y tu página a cualquier hora. Diagnóstico gratis.' },
     h1: 'Responde a tus clientes a cualquier hora',
     entrada: 'Hacemos chatbots con IA para negocios de Venezuela, entrenados con tu catálogo, tus precios y tus políticas. Atienden en WhatsApp, Instagram y tu página, y te pasan los casos que necesitan una persona.',
     cta: 'Quiero un chatbot',
-    resumen: 'Chatbots con inteligencia artificial para WhatsApp, Instagram y páginas web. Desde $97 al mes.',
+    resumen: 'Chatbots con inteligencia artificial para WhatsApp, Instagram y páginas web. El precio sale en el diagnóstico, que es gratis.',
     males: { titulo: 'Lo que cuesta no responder', lista: [
       ['Ventas que se van de noche', 'Te escriben a las 11 y, cuando respondes a las 8, ya compraron en otro lado.'],
       ['Mensajes sin leer', 'No sabes cuál es urgente, cuál es una venta y cuál es publicidad.'],
@@ -120,7 +120,7 @@ export const SERVICIO: Record<string, Servicio> = {
     preguntas: [
       { q: '¿Cómo aprende sobre mi negocio?', a: 'Cargamos tu catálogo, tus precios, tus políticas, tus manuales y las preguntas que más recibes. Mientras más información le das, más preciso responde.' },
       { q: '¿En qué canales funciona?', a: 'WhatsApp Business, Instagram, Facebook Messenger y tu página. Es el mismo chatbot en todos, así que responde igual en cualquiera.' },
-      { q: '¿Cuánto cuesta un chatbot?', a: 'El plan Starter cuesta $97 al mes, con WhatsApp y hasta 1.000 conversaciones. El Professional cuesta $247 al mes, con WhatsApp, Instagram y hasta 10.000. Para más canales o volumen hacemos un plan a la medida.' },
+      { q: '¿Cuánto cuesta un chatbot?', a: 'Depende de cuántos mensajes recibes, de los canales y de lo que deba hacer: responder, agendar o tomar pedidos. En el diagnóstico, que es gratis, revisamos tu caso y te damos el precio antes de empezar.' },
       { q: '¿Cuánto tarda en estar listo?', a: 'De 2 a 3 semanas en promedio, con diagnóstico, entrenamiento, integración y lanzamiento. No necesitas conocimientos técnicos.' },
       { q: '¿Qué pasa si no entiende algo?', a: 'Pide más información o pasa el caso a una persona de tu equipo, con la conversación completa.' },
       { q: '¿Reemplaza a mi equipo de atención?', a: 'No. Se encarga de las consultas repetidas para que tu equipo atienda lo que necesita criterio.' },

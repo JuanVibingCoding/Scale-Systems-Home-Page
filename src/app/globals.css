@@ -244,7 +244,6 @@
 /* ───────── Precios, preguntas y contacto ───────── */
 .precio { margin-top: 34px; min-height: 380px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 26px 60px; align-items: center }
 .cifra { font-weight: 700; letter-spacing: -.05em; line-height: 1 }
-.cifra span { font-size: 20px; font-weight: 500; letter-spacing: 0; margin-left: 10px }
 .incluye { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
 .incluye > * { background: var(--ti); border-radius: 24px; padding: 20px clamp(15px, 1.6vw, 22px); min-height: 124px; display: flex; align-items: flex-end; font-weight: 700; font-size: clamp(16px, 1.55vw, 21px); line-height: 1.2; letter-spacing: -.012em }
 .fq { background: var(--tj); border-radius: 32px; transition: border-radius .5s var(--sp), background .4s }
@@ -293,7 +292,6 @@
 .tabla th, .tabla td { text-align: left; vertical-align: top; padding: 17px 20px 17px 0; border-top: 1px solid var(--ln) }
 .tabla thead th { border: 0; font-weight: 600; color: var(--t2); font-size: 16px }
 .tabla tbody th { font-weight: 700; width: 26% }
-.planes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px }
 .caso dt { font-weight: 700; margin-top: 16px }
 .caso dd { margin: 2px 0 0; font-size: 17px; line-height: 1.42 }
 .otros { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px }
@@ -474,7 +472,7 @@
   .w { width: calc(100% - 40px) }
   .gra, .cab nav.gra { display: none }
   .solo { display: block }
-  .res, .dos, .lados, .hrs, .cuatro, .trabajos, .precio, .pregs, .males, .planes, .otros { grid-template-columns: minmax(0, 1fr) }
+  .res, .dos, .lados, .hrs, .cuatro, .trabajos, .precio, .pregs, .males, .otros { grid-template-columns: minmax(0, 1fr) }
   .res > * { min-height: 0 }
   .res > :nth-child(2) { min-height: 230px }
   .campo { padding-left: 20px }

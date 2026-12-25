@@ -119,7 +119,7 @@ El chatbot sigue un guion y responde. El agente persigue un objetivo: consulta t
 
 ### ¿Cuánto cuesta un chatbot con IA para WhatsApp?
 
-En Scale Systems, los [chatbots con IA](/servicio/chatbots) cuestan desde $97 al mes, con WhatsApp y hasta 1.000 conversaciones.
+Depende de cuántos mensajes recibes y de lo que deba hacer: solo responder, agendar o tomar pedidos. En Scale Systems, el precio de tu [chatbot con IA](/servicio/chatbots) sale en un diagnóstico gratis.
 
 ### ¿Cuánto tarda en estar listo?
 

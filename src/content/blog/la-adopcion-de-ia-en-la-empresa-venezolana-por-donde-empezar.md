@@ -106,7 +106,7 @@ Por los tres procesos que más horas consumen. Elige el de mayor impacto y menor
 
 ### ¿Cuánto cuesta implementar IA en una pyme?
 
-Depende del proceso. Un chatbot empieza en $97 al mes y la [automatización](/servicio/automatizacion) se cobra por proyecto. El diagnóstico es gratis.
+Depende del proceso. El precio de un chatbot cambia según cuánto te escriben, y la [automatización](/servicio/automatizacion) se cobra por proyecto. El diagnóstico es gratis.
 
 ### ¿Qué pasa si se va el internet?
 

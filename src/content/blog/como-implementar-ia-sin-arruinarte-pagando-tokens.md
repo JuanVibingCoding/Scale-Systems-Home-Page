@@ -113,7 +113,7 @@ Sí, para probar. Varios proveedores tienen versiones gratuitas con límites de 
 
 ### ¿Cuánto cuesta un chatbot al mes?
 
-Depende del proveedor y del volumen. Los [chatbots de Scale Systems](/servicio/chatbots) empiezan en $97 al mes con hasta 1.000 conversaciones, así que sabes el monto desde el principio.
+Depende del proveedor y del volumen. Antes de contratar, pregunta cuántos mensajes incluye y qué pasa si te pasas del límite. En los [chatbots de Scale Systems](/servicio/chatbots), el precio sale en un diagnóstico gratis, antes de empezar.
 
 ---
 

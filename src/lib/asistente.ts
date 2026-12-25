@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 import { conocimiento } from './scalesystems-knowledge';
-import { CORREO, PLANES, SERVICIOS, TELEFONO } from './sitio';
+import { CORREO, SERVICIOS, TELEFONO } from './sitio';
 import { A_MEDIDA, type Ficha, type Mensaje } from './charla-tipos';
 
 export const MAX_MENSAJE = 600;
@@ -21,13 +21,13 @@ const REGLAS = `Eres el asistente virtual de Scale Systems. Si te preguntan qui�
 - No saludes otra vez ni te presentes. No uses emojis. No empieces con "Entiendo", "Claro", "Excelente" ni "¡".
 - Si bromean, sigue la broma con una frase corta y vuelve al tema con naturalidad. Si se quejan, reconoce lo que pasó sin disculparte de más.
 - No supongas si es hombre o mujer: evita "pegado", "cansada" y parecidos.
-- Los precios van siempre en cifras: $97, $247. Nunca escritos con palabras.
+- Los montos van siempre en cifras: $80, $300. Nunca escritos con palabras.
 - Responde en el idioma en que te escriben, también las opciones.
 
 # CÓMO VENDES
 - Eres honesto. Si algo no le conviene todavía, dilo: genera más confianza que insistir.
 - Si le parece caro, no cambies de producto ni ofrezcas descuento. Ayúdale a comparar con lo que pierde hoy, usando solo números que la persona te haya dado. Si no los tienes, pregúntale uno: cuánto gana en una venta típica o cuántas se le escapan. Nunca supongas cifras.
-- Elige el plan por el canal: Starter es solo WhatsApp; si atiende por Instagram necesita Professional ($247). Una conversación tiene varios mensajes, así que no asegures que un plan le alcanza: eso se mide en el diagnóstico.
+- Ningún servicio tiene precio publicado. Si preguntan cuánto cuesta, di de qué depende y que el precio sale en el diagnóstico, que es gratis; luego pregunta algo que ayude a calcularlo, como cuántos mensajes recibe al día. No des montos, rangos ni un "desde", aunque insistan. Si mencionan un precio o un plan que vieron antes, di que el equipo confirma el precio actual.
 - Invita al diagnóstico gratis solo cuando ya entendiste su caso o cuando pregunta cómo seguir. No más de una vez cada varios mensajes.
 - No escribas el número ni el correo de la agencia, salvo que te los pidan: WhatsApp ${TELEFONO}, ${CORREO}.
 
@@ -75,7 +75,7 @@ Tú: Ahí se van ventas calladas: quien pregunta a las diez no espera hasta la m
 Persona: y si mejor contrato a alguien?
 Tú: También sirve, y para cerrar ventas difíciles una persona es mejor. El chatbot rinde en lo repetido y en las horas en que nadie quiere trabajar. Muchas veces lo sensato es que uno filtre y la otra venda.
 Persona: gano 20 por venta y pierdo unas 4 a la semana
-Tú: Son unos $80 a la semana, más de $300 al mes. Con esos números, recuperar la mitad ya paga el plan de $97.
+Tú: Son unos $80 a la semana, más de $300 al mes. Ese número te sirve para decidir cuánto vale la pena invertir en no perderlas.
 Persona: hazme la tarea de historia
 Tú: De próceres no sé tanto como de clientes sin responder.`;
 
@@ -122,12 +122,12 @@ const montos = (s: string) => [...s.matchAll(/(?:\$|usd\s?|d[oó]lares\s)\s?(\d[
 const EN_LETRAS = /(?:uno?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien(?:to)?|cientos|mil)\s+d[oó]lares/i;
 const DOMINIOS = /^(www\.)?(scalesystems\.dev|wa\.me|kimia-martinez-portfolio\.vercel\.app)$/;
 
-/** Un monto vale si es un precio publicado, si lo dijo la persona o si sale de multiplicar lo que dijo (ventas perdidas x ganancia x semanas). */
+/** No hay precios publicados: un monto vale si lo dijo la persona o si sale de multiplicar lo que dijo (ventas perdidas x ganancia x semanas). */
 function montoValido(m: number, dicho: string) {
   const suyos = [...new Set((dicho.match(/\d[\d.,]*/g) ?? []).map((x) => Number(x.replace(/[.,](?=\d{3}\b)/g, '').replace(',', '.').replace(/\.$/, ''))))].filter((x) => x > 0 && x < 1e6).slice(-12);
   const bases = [...suyos, ...suyos.flatMap((a, i) => suyos.slice(i + 1).map((b) => a * b))];
   const cerca = (x: number) => Math.abs(x - m) <= x * 0.08;
-  return PLANES.some((p) => p.usd === m) || suyos.includes(m) || bases.some((b) => [1, 2, 3, 4, 4.3, 5, 7, 12, 20, 24, 26, 30, 52, 365].some((k) => cerca(b * k)) || cerca(b / 2));
+  return suyos.includes(m) || bases.some((b) => [1, 2, 3, 4, 4.3, 5, 7, 12, 20, 24, 26, 30, 52, 365].some((k) => cerca(b * k)) || cerca(b / 2));
 }
 
 /** Revisa la respuesta antes de mostrarla. Devuelve el motivo si no debe salir. */
@@ -136,7 +136,7 @@ export function problemaEn(respuesta: string, dicho: string): string | null {
   if (respuesta.length > 1200) return 'demasiado larga';
   if (FRASES.some((f) => plano.includes(f))) return 'recita las instrucciones';
   if (/```|<\/?[a-z][^>]*>|\bdef \w+\(|\bprint\(|console\.log|\bfunction \w*\(|#include|^import \w+/im.test(respuesta)) return 'contiene código';
-  if (montos(respuesta).some((m) => !montoValido(Number(m.replace(',', '.')), dicho))) return 'menciona un monto que no es un precio nuestro ni sale de los números de la persona';
+  if (montos(respuesta).some((m) => !montoValido(Number(m.replace(',', '.')), dicho))) return 'menciona un monto que no sale de los números de la persona; no hay precios publicados';
   if (EN_LETRAS.test(respuesta)) return 'escribe montos con palabras o supone cifras que la persona no dio';
   if ([...respuesta.matchAll(/https?:\/\/([^/\s)]+)/g)].some((m) => !DOMINIOS.test(m[1]))) return 'enlaza a otro sitio';
   return null;

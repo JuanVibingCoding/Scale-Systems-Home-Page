@@ -22,12 +22,6 @@ export const SERVICIOS = [
   { id: 'chatbots', nombre: 'Chatbots con IA', corto: 'Chatbots', color: 'c3', db: 'ai-agents', ancla: 'chatbots' },
 ] as const;
 
-export const PLANES = [
-  { nombre: 'Starter', precio: '$97', mes: true, usd: 97, para: 'Para empezar a atender WhatsApp sin estar pendiente del teléfono.', lista: ['Hasta 1.000 conversaciones', 'WhatsApp', '2 integraciones', 'Agenda básica'] },
-  { nombre: 'Professional', precio: '$247', mes: true, usd: 247, para: 'Para negocios que venden por WhatsApp y por Instagram.', lista: ['Hasta 10.000 conversaciones', 'WhatsApp e Instagram', '5 integraciones', 'Agenda avanzada y analítica'] },
-  { nombre: 'Empresarial', precio: 'A medida', mes: false, usd: null, para: 'Para empresas con varios canales, CRM y mucho volumen.', lista: ['Conversaciones sin límite', 'Todos los canales', 'Integraciones sin límite, con CRM', 'Gerente de cuenta'] },
-];
-
 /** Evita que un "</script>" dentro de un texto rompa los datos estructurados. */
 export function jsonLd(datos: object) {
   return { __html: JSON.stringify(datos).replace(/</g, '\\u003c') };

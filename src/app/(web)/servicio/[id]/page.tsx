@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import PaginaServicio from '@/components/PaginaServicio';
 import { getAllPosts } from '@/lib/blog';
 import { SERVICIO } from '@/content/servicios';
-import { NOMBRE, PLANES, SERVICIOS, SITE_URL, jsonLd } from '@/lib/sitio';
+import { NOMBRE, SERVICIOS, SITE_URL, jsonLd } from '@/lib/sitio';
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -46,7 +46,6 @@ export default async function ServicePage({ params }: Props) {
       {
         '@type': 'Service', '@id': `${url}#servicio`, name: s.meta.titulo, serviceType: base.nombre, description: s.meta.descripcion, url,
         provider: { '@id': `${SITE_URL}/#negocio` }, areaServed: { '@type': 'Country', name: 'Venezuela' },
-        ...(id === 'chatbots' && { offers: PLANES.filter((p) => p.usd).map((p) => ({ '@type': 'Offer', name: `Plan ${p.nombre}`, price: p.usd, priceCurrency: 'USD', description: `${p.lista.join(', ')}. Precio mensual.`, url: `${url}#planes` })) }),
       },
       { '@type': 'FAQPage', mainEntity: s.preguntas.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     ],

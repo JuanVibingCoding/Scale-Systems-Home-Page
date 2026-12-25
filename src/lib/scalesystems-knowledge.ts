@@ -1,6 +1,6 @@
 import { CAPACIDADES, EJEMPLOS_AUTO, MODALIDADES, PREGUNTAS_INICIO, PROCESOS, SERVICIO } from '@/content/servicios';
 import { getAllPosts } from './blog';
-import { CIUDAD, PLANES, SERVICIOS } from './sitio';
+import { CIUDAD, SERVICIOS } from './sitio';
 
 const pares = (l: [string, string][]) => l.map(([a, b]) => `- ${a}: ${b}`).join('\n');
 
@@ -38,7 +38,7 @@ ${EJEMPLOS_AUTO.map((e) => `- ${e.t}: ${e.reto} Se resuelve con: ${e.hacemos}`).
 # PRECIOS
 - Diseño web: por proyecto, según el tipo de página y lo que deba hacer. No hay un precio desde publicado.
 - Automatización: por proyecto, según cuántas herramientas y procesos se conecten.
-${PLANES.map((p) => `- Chatbot ${p.nombre}: ${p.precio}${p.mes ? ' al mes, en dólares' : ''}. ${p.para} ${p.lista.join(', ')}.`).join('\n')}
+- Chatbots con IA: según diagnóstico. Depende de cuántos mensajes recibe el negocio y de lo que deba hacer el chatbot. No hay planes ni un precio desde publicado.
 
 # CÓMO SE TRABAJA
 - Formas de pago: transferencia, pago móvil y dólares por Binance.

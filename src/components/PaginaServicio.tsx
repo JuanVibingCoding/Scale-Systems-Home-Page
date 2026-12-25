@@ -3,10 +3,11 @@ import Pal from './Pal';
 import Etapas from './Etapas';
 import AbrirAsistente from './AbrirAsistente';
 import { Pedir } from './Pedido';
+import TarjetaPrecio from './TarjetaPrecio';
 import { Chat, Flujo, FLUJO_PEDIDO, PaginaBlusa, Preguntas } from './piezas';
 import NotaBlog from './blog/BlogCard';
 import type { BlogPost } from '@/lib/blog';
-import { PLANES, SERVICIOS, whatsapp } from '@/lib/sitio';
+import { SERVICIOS, whatsapp } from '@/lib/sitio';
 import { CAPACIDADES, EJEMPLOS_AUTO, MODALIDADES, PROCESOS, SERVICIO } from '@/content/servicios';
 
 const n = (i: number) => ({ '--n': i }) as React.CSSProperties;
@@ -76,19 +77,9 @@ function Capacidades() {
           <tbody>{CAPACIDADES.map(([a, b]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
         </table>
       </div>
-      <div className="w" data-ver id="planes" style={{ marginTop: 'var(--aire)' }}>
-        <h2><Pal>Planes según cuánto te escriben</Pal></h2>
-        <div className="planes">
-          {PLANES.map((p, i) => (
-            <article key={p.nombre} className={`tl ap fijo sv3 ${['c3', 'c1', 'c2'][i]}`} style={n(i)}>
-              <h3 style={{ fontSize: 26 }}>{p.nombre}</h3>
-              <div className="cifra" style={{ fontSize: p.mes ? 76 : 54, minHeight: 76, display: 'flex', alignItems: 'flex-end', marginTop: 14 }}>{p.precio}{p.mes && <span style={{ lineHeight: 1.6 }}>al mes</span>}</div>
-              <p style={{ marginTop: 14 }}>{p.para}</p>
-              <ul>{p.lista.map((x) => <li key={x}>{x}</li>)}</ul>
-              <Pedir serv={2} plan={p.nombre} className="bt ng">{p.mes ? `Elegir ${p.nombre}` : 'Consultar'}</Pedir>
-            </article>
-          ))}
-        </div>
+      <div className="w" data-ver id="precio" style={{ marginTop: 'var(--aire)' }}>
+        <h2><Pal>Cuánto cuesta tu chatbot</Pal></h2>
+        <TarjetaPrecio k={2} titulo="A la medida de tu negocio" />
       </div>
     </section>
   );

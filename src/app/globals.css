@@ -387,12 +387,22 @@
 .charla .punto { padding-left: 18px; position: relative }
 .charla .punto::before { content: ""; position: absolute; left: 3px; top: .58em; width: 6px; height: 6px; border-radius: 50%; background: #0b5c43 }
 .charla .g a { text-decoration: underline }
+.charla .ej { background: #edf2fa; border-radius: 14px; padding: 8px 12px; margin-right: 22px }
+.charla .ej.bot { background: #bff2cc; margin-right: 0; margin-left: 22px }
+.charla .ej small { display: block; font-size: 14px; font-weight: 600; color: #3b4457 }
+.deja { background: #fff; border-radius: 22px; padding: 18px; display: grid; gap: 12px; width: min(420px, 100%); animation: globo .45s var(--sp) backwards }
+.deja > b { font-size: 18px; line-height: 1.25 }
+.deja label { display: grid; gap: 5px; font-weight: 600; font-size: 16px }
+.deja input:not(.oculto) { background: #edf2fa; border-radius: 16px; padding: 0 16px; height: 50px; font-size: 17px; font-weight: 400; min-width: 0; width: 100% }
+.deja [aria-invalid=true] { box-shadow: inset 0 0 0 2px #b3261e }
+.deja small { font-size: 14px; line-height: 1.4; color: #4b5468 }
+.deja a { text-decoration: underline }
 .ops { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 6px }
 .ops button { min-height: 44px; padding: 8px 16px; border-radius: 22px; border: 2px solid #0b5c43; color: #0b5c43; font-weight: 600; font-size: 16px; line-height: 1.25; text-align: left; transition: background .2s, color .2s; animation: globo .45s var(--sp) .15s backwards }
 .ops button:hover { background: #0b5c43; color: #fff }
-.charla form, .charla .fin { display: flex; gap: 8px; padding: 12px; background: #fff }
+.charla > form, .charla .fin { display: flex; gap: 8px; padding: 12px; background: #fff }
 .charla .fin .bt { flex: 1 }
-.charla form input { flex: 1; min-width: 0; background: #edf2fa; border-radius: 26px; padding: 0 20px; height: 52px; font-size: 17px }
+.charla > form input { flex: 1; min-width: 0; background: #edf2fa; border-radius: 26px; padding: 0 20px; height: 52px; font-size: 17px }
 .habla { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-top: 36px }
 .marco { border-radius: 40px; overflow: hidden; height: 600px; display: grid; grid-template-rows: minmax(0, 1fr) }
 .pasa { display: grid; place-items: center; min-height: 48px; background: #2f49f5; color: #fff; font-weight: 600; font-size: 17px }

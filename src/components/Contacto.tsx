@@ -4,24 +4,8 @@ import { useRef, useState } from 'react';
 import Pal from './Pal';
 import { usePedido } from './Pedido';
 import { CORREO, SERVICIOS, whatsapp } from '@/lib/sitio';
+import { enviaLead, revisa, type Falta } from '@/lib/lead';
 import { medir } from '@/lib/medir';
-
-type Falta = { nombre?: string; contacto?: string };
-
-const esCorreo = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-const esTelefono = (v: string) => /^[+\d][\d\s().-]*$/.test(v) && v.replace(/\D/g, '').length >= 7 && v.replace(/\D/g, '').length <= 15;
-
-function origen() {
-  const q = new URLSearchParams(location.search);
-  const utm = Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].map((k) => [k, (q.get(k) ?? '').slice(0, 200)]));
-  let source = '';
-  try {
-    const ref = document.referrer && new URL(document.referrer).hostname;
-    if (ref && ref !== location.hostname) source = `referral: ${ref}`;
-  } catch { /* referrer inválido */ }
-  // Con UTM, el servidor arma el origen a partir de ellos.
-  return { ...utm, source: Object.values(utm).some(Boolean) ? '' : source || location.pathname };
-}
 
 export default function Contacto() {
   const { serv, plan, msg, alterna, setPlan, setMsg } = usePedido();
@@ -37,9 +21,7 @@ export default function Contacto() {
     const d = new FormData(e.currentTarget);
     const nombre = String(d.get('nombre') ?? '').trim();
     const contacto = String(d.get('contacto') ?? '').trim();
-    const f: Falta = {};
-    if (nombre.length < 2) f.nombre = 'Escribe tu nombre.';
-    if (!esCorreo(contacto) && !esTelefono(contacto)) f.contacto = 'Escribe un número de WhatsApp o un correo, por ejemplo 0412 555 0134.';
+    const f = revisa(nombre, contacto);
     setFalta(f);
     if (f.nombre || f.contacto) {
       form.current?.querySelector<HTMLInputElement>(`[name=${f.nombre ? 'nombre' : 'contacto'}]`)?.focus();
@@ -48,25 +30,12 @@ export default function Contacto() {
     setEstado('enviando');
     setError('');
     try {
-      const r = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: nombre,
-          ...(esCorreo(contacto) ? { email: contacto } : { phone: contacto }),
-          services: serv.map((i) => SERVICIOS[i].db),
-          plan,
-          message: msg.trim(),
-          _hp: String(d.get('sitio_web') ?? ''),
-          ...origen(),
-        }),
-      });
-      if (!r.ok) throw new Error((await r.json().catch(() => null))?.error || 'No pudimos enviar tu mensaje.');
+      await enviaLead({ nombre, contacto, servicios: serv, plan, mensaje: msg.trim(), trampa: String(d.get('sitio_web') ?? '') });
       medir('generate_lead', { servicio: serv.map((i) => SERVICIOS[i].id).join(',') || 'sin elegir', plan: plan || undefined });
       setDonde(contacto);
       setEstado('enviado');
     } catch (x) {
-      setError(x instanceof TypeError ? 'No hay conexión en este momento.' : (x as Error).message);
+      setError((x as Error).message);
       setEstado('error');
     }
   }

@@ -40,16 +40,23 @@ ${EJEMPLOS_AUTO.map((e) => `- ${e.t}: ${e.reto} Se resuelve con: ${e.hacemos}`).
 - Automatización: por proyecto, según cuántas herramientas y procesos se conecten.
 ${PLANES.map((p) => `- Chatbot ${p.nombre}: ${p.precio}${p.mes ? ' al mes, en dólares' : ''}. ${p.para} ${p.lista.join(', ')}.`).join('\n')}
 
+# CÓMO SE TRABAJA
+- Formas de pago: transferencia, pago móvil y dólares por Binance.
+- Los chatbots incluyen soporte y monitoreo del equipo.
+- Horario del equipo: horario de oficina, de lunes a viernes. Responde en menos de 24 horas hábiles. El asistente de la página atiende siempre.
+- Apps y sistemas a la medida: también se hacen (para computadora, web o teléfono). Primero hay reuniones para definir lo que se necesita y después sale la cotización. No hay precio de referencia ni plazo publicado.
+
 # TRABAJOS
 - Cuadral: sistema de punto de venta para restaurantes, en desarrollo.
 - Kimia Martínez: portafolio web de una creadora de contenido de Valencia. https://kimia-martinez-portfolio.vercel.app
 Por ahora son los únicos publicados.
 
 # PREGUNTAS FRECUENTES
-${[...PREGUNTAS_INICIO, ...Object.values(SERVICIO).flatMap((s) => s.preguntas)].map((f) => `- ${f.q} ${f.a}`).join('\n')}
+Cada grupo vale solo para ese servicio: no apliques a los chatbots lo que dice de automatización, ni al revés.
+${[['General', PREGUNTAS_INICIO] as const, ...SERVICIOS.map((s) => [s.nombre, SERVICIO[s.id].preguntas] as const)].map(([t, l]) => `## ${t}\n${l.map((f) => `- ${f.q} ${f.a}`).join('\n')}`).join('\n')}
 
 # LO QUE NO ESTÁ DEFINIDO AQUÍ
-Formas de pago, descuentos, contratos y permanencia, garantías, horario del equipo, disponibilidad para reuniones, y si se hace un trabajo que no aparece arriba. Eso lo confirma el equipo.
+Otras formas de pago, si se paga por partes o por adelantado, descuentos, contratos y permanencia, garantías de resultados, qué cubre exactamente el soporte, las horas exactas de atención y si hay cupo para una fecha. Eso lo confirma el equipo.
 
 # ARTÍCULOS DEL BLOG (en scalesystems.dev/blog)
 ${getAllPosts().map((p) => `- ${p.title}: ${p.respuesta || p.description}`).join('\n')}

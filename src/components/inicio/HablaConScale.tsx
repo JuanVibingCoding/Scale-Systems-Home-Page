@@ -4,15 +4,12 @@ import Pal from '../Pal';
 import Charla from '../Charla';
 import EnviarFicha from '../EnviarFicha';
 import { useCharla } from '@/lib/charla';
-import { SERVICIOS } from '@/lib/sitio';
+import { filasDe } from '@/lib/charla-tipos';
 
 /** El asistente de verdad, con la ficha que va llenando: así ve un cliente lo que compra. */
 export default function HablaConScale() {
-  const { ficha } = useCharla();
-  const servicio = SERVICIOS.find((s) => s.id === ficha.servicio)?.nombre ?? '';
-  const filas = [
-    ['Negocio', ficha.negocio], ['Ciudad', ficha.ciudad], ['Qué le pasa', ficha.problema], ['Le conviene', servicio],
-  ];
+  const { ficha, datos } = useCharla();
+  const filas = filasDe(ficha);
   const algo = filas.some(([, v]) => v);
   return (
     <section className="sec tono-b" id="habla">
@@ -26,7 +23,7 @@ export default function HablaConScale() {
             <dl aria-live="polite">
               {filas.map(([t, v]) => <div key={t} data-v={v ? 1 : 0}><dt>{t}</dt><dd key={v}>{v || 'Todavía no lo sabe'}</dd></div>)}
             </dl>
-            {algo ? <EnviarFicha /> : <p>En tu negocio, cada conversación termina en una ficha como esta.</p>}
+            {datos === 'enviado' ? <p>Esta ficha ya le llegó al equipo.</p> : datos === 'pide' ? <p>Escribe tu nombre y tu WhatsApp en el chat para enviarla.</p> : algo ? <EnviarFicha /> : <p>En tu negocio, cada conversación termina en una ficha como esta.</p>}
           </aside>
         </div>
       </div>

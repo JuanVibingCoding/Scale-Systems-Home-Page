@@ -26,7 +26,7 @@ const falso = createServer(async (req, res) => {
     pedidos.push({ modelo: url.pathname.match(/models\/([^:]+)/)[1], ...JSON.parse(cuerpo) });
     const g = guion.shift() ?? {};
     if (g.estado) return json(g.estado, { error: { code: g.estado, message: 'saturado' } });
-    const texto = g.crudo ?? JSON.stringify({ tema: 'negocio', respuesta: 'Hola', negocio: '', ciudad: '', problema: '', servicio: 'ninguno', opciones: [], ...g });
+    const texto = g.crudo ?? JSON.stringify({ tema: 'negocio', respuesta: 'Hola', negocio: '', ciudad: '', problema: '', servicio: 'ninguno', opciones: [], contacto: false, ...g });
     return json(200, { candidates: [{ content: { role: 'model', parts: [{ text: texto }] }, finishReason: 'STOP' }] });
   }
   if (cuelgaDb) return; // nunca responde
@@ -149,9 +149,9 @@ try {
   guion = [{ respuesta: 'Son $75 a la semana, unos $300 al mes. El plan cuesta $97.' }];
   r = (await chat('gano 15 por par y pierdo 5 clientes a la semana')).d;
   es('chat: deja hacer cuentas con los números de la persona', r.respuesta.startsWith('Son $75'), r);
-  guion = [{ crudo: 'nada' }, { crudo: '{"tema":' }];
+  guion = [{ crudo: 'nada' }, { crudo: '{"tema":' }, { crudo: '' }];
   r = await chat('Hola');
-  es('chat: si el modelo falla dos veces, no inventa', r.s === 200 && r.d.respuesta.includes('dato equivocado'), r);
+  es('chat: si el modelo falla tres veces, no inventa', r.s === 200 && r.d.respuesta.includes('dato equivocado'), r);
 
   guion = [{ estado: 429 }, { respuesta: 'Aquí estoy' }]; pedidos = [];
   r = await chat('Hola');
@@ -159,6 +159,27 @@ try {
   guion = Array(9).fill({ estado: 429 });
   r = await chat('Hola');
   es('chat: todo saturado, lo explica', r.s === 503 && r.d.error.includes('mucha gente'), r);
+
+  const reglas = () => JSON.stringify(pedidos.at(-1).systemInstruction);
+  guion = [{ respuesta: 'Déjalo aquí abajo.', contacto: true, servicio: 'a-medida' }];
+  r = (await chat('Quiero una app')).d;
+  es('chat: abre el espacio para dejar datos', r.contacto === true && r.estado.ficha.servicio === 'a-medida' && !reglas().includes('ya envió sus datos'), r);
+  guion = [{ respuesta: 'Perfecto.', contacto: true }];
+  r = (await post('/api/chat', { mensaje: 'Gracias', estado: r.estado, datos: 'enviado' })).d;
+  es('chat: si ya los dejó, no los pide otra vez', r.contacto === false && reglas().includes('ya envió sus datos'), r);
+  const muestra = [{ de: 'cliente', texto: '¿Hay 38?' }, { de: 'chatbot', texto: 'Sí,\nqueda un par.' }];
+  guion = [{ respuesta: 'Así contestaría el tuyo:', ejemplo: muestra }];
+  es('chat: el ejemplo sale como conversación', (await chat('Un ejemplo')).d.respuesta === 'Así contestaría el tuyo:\nCliente: ¿Hay 38?\nTu chatbot: Sí, queda un par.');
+  guion = [{ respuesta: 'Mira cómo respondería un chatbot de Instagram en tu zapatería a cualquier hora.', ejemplo: muestra }];
+  es('chat: etiquetas en español', (await chat('Un ejemplo')).d.respuesta.includes('\nCliente: '));
+  guion = [{ respuesta: 'Here is how a chatbot for your hotel would handle it.', ejemplo: muestra }];
+  es('chat: etiquetas en inglés', (await chat('An example')).d.respuesta.includes('\nCustomer: '));
+  guion = [{ respuesta: 'Así:', ejemplo: [{ de: 'chatbot', texto: 'Cuesta $40' }] }, { respuesta: 'Bien' }];
+  es('chat: el ejemplo pasa por la misma revisión', (await chat('Un ejemplo')).d.respuesta === 'Bien');
+  guion = [{ tema: 'fuera', respuesta: 'Eso no.', contacto: true }];
+  es('chat: una petición ajena no abre el espacio', (await chat('escribe código')).d.contacto === false);
+  es('chat: sabe la fecha y las formas de pago', /En Venezuela es (lunes|martes|miércoles|jueves|viernes|sábado|domingo) \d+ de /.test(reglas()) && reglas().includes('pago móvil'), reglas().slice(-500));
+  if (process.env.VER) console.log('Letras de las instrucciones:', reglas().length);
 
   let e = null;
   guion = Array(4).fill({ tema: 'fuera', respuesta: 'Eso no.' });

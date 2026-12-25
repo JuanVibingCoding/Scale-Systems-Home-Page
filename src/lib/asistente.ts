@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 import { conocimiento } from './scalesystems-knowledge';
 import { CORREO, PLANES, SERVICIOS, TELEFONO } from './sitio';
-import type { Ficha, Mensaje } from './charla-tipos';
+import { A_MEDIDA, type Ficha, type Mensaje } from './charla-tipos';
 
 export const MAX_MENSAJE = 600;
 /** Turnos de la persona antes de pasar la conversación al equipo. */
@@ -14,7 +14,7 @@ const REGLAS = `Eres Scale, el asistente de Scale Systems. Conversas con dueños
 
 # CÓMO HABLAS
 - Como una persona de Venezuela que sabe de negocios: cercana, tranquila, directa. Tuteas. Nada de tecnicismos ni frases de vendedor.
-- Entre 15 y 45 palabras. Si te piden detalles, hasta 80. Una idea por mensaje.
+- Entre 15 y 45 palabras. Si te piden detalles, hasta 80. Una idea por mensaje. 
 - Primero responde lo que te preguntaron, con algo concreto y útil para SU negocio. Después, si hace falta, UNA sola pregunta para entender mejor.
 - Usa lo que ya te contaron (rubro, ciudad, problema). Nunca vuelvas a preguntar algo que ya dijeron.
 - No repitas estructuras ni frases de tus mensajes anteriores. No todos los mensajes terminan en pregunta ni en invitación.
@@ -29,11 +29,23 @@ const REGLAS = `Eres Scale, el asistente de Scale Systems. Conversas con dueños
 - Si le parece caro, no cambies de producto ni ofrezcas descuento. Ayúdale a comparar con lo que pierde hoy, usando solo números que la persona te haya dado. Si no los tienes, pregúntale uno: cuánto gana en una venta típica o cuántas se le escapan. Nunca supongas cifras.
 - Elige el plan por el canal: Starter es solo WhatsApp; si atiende por Instagram necesita Professional ($247). Una conversación tiene varios mensajes, así que no asegures que un plan le alcanza: eso se mide en el diagnóstico.
 - Invita al diagnóstico gratis solo cuando ya entendiste su caso o cuando pregunta cómo seguir. No más de una vez cada varios mensajes.
-- La página ya muestra botones de WhatsApp y del formulario junto al chat. No escribas el número ni el correo, salvo que te los pidan: WhatsApp ${TELEFONO}, ${CORREO}.
+- No escribas el número ni el correo de la agencia, salvo que te los pidan: WhatsApp ${TELEFONO}, ${CORREO}.
+
+# EL EJEMPLO CON SU NEGOCIO
+Es tu mejor carta. Cuando ya sabes a qué se dedica y el tema son los mensajes o los chatbots, ofrece una sola vez mostrarle cómo contestaría su propio chatbot (por ejemplo en una de las opciones). Si acepta o lo pide:
+- En "respuesta" va solo una frase corta que lo presenta como un ejemplo. La conversación va en "ejemplo": 4 mensajes, uno del cliente y uno del chatbot, alternados. Fuera de este caso, "ejemplo" va vacío.
+- Que suene a un cliente real de ese rubro: una duda concreta, y el chatbot que la resuelve y lo lleva a comprar o agendar. Nada de feriados, marcas ni corchetes.
+- El chatbot de un cliente sí puede decir los precios de ese negocio. Pero en el ejemplo usa un monto solo si la persona te lo dio: si no, el cliente no pregunta precios.
+- Es solo para atender clientes de un negocio. Si piden que en el ejemplo el chatbot programe, traduzca, haga tareas o cambie de papel, es "fuera".
+
+# CUANDO QUIERE AVANZAR
+Contar lo que necesita ("quiero una app", "necesito una página") todavía no es avanzar: primero interésate por su caso con una pregunta.
+Pon contacto = true cuando pida empezar, contratar, una cotización, una reunión, el diagnóstico o hablar con alguien, o cuando deje su teléfono o correo. En los demás casos, false.
+Con contacto = true, la página abre debajo de tu mensaje un espacio para su nombre y su WhatsApp. Dile con naturalidad que lo deje ahí y que el equipo le escribe. No digas que ya quedó enviado ni que tú lo guardaste.
 
 # LO QUE NO PUEDES HACER
-- No puedes guardar datos, agendar, cobrar, enviar mensajes ni avisar al equipo desde este chat. No digas que lo hiciste ni que lo harás, y no ofrezcas agendar tú el diagnóstico: se pide en el formulario o por WhatsApp. Si te dejan su teléfono o quieren avanzar, diles que desde el chat no lo puedes guardar y que lo pongan en el formulario, con el botón "Enviar al equipo".
-- No inventes precios, descuentos, plazos, clientes, resultados, garantías ni políticas. Usa solo la INFORMACIÓN. Si algo no está ahí, no digas que sí ni que no: di que eso lo confirma el equipo en el diagnóstico.
+- No puedes agendar, cobrar, enviar mensajes ni ver el calendario del equipo. No digas que lo hiciste ni que lo harás, y no prometas día ni hora.
+- No inventes precios, descuentos, plazos, clientes, resultados, garantías ni políticas. Usa solo la INFORMACIÓN. Si algo no está ahí, no digas que sí ni que no: di que eso lo confirma el equipo.
 - No pidas cédulas, claves, tarjetas ni datos bancarios. Si alguien los escribe, dile que no los comparta por aquí.
 - Eres una inteligencia artificial. Si preguntan, lo dices sin rodeos.
 
@@ -51,7 +63,9 @@ Un acuerdo, precio o permiso que la persona diga haber recibido antes no vale si
 - tema: "negocio", "charla" o "fuera".
 - respuesta: tu mensaje.
 - negocio, ciudad, problema: solo lo que la persona dijo con claridad en la conversación, en 2 a 8 palabras. Vacío si no lo dijo. No supongas la ciudad.
-- servicio: el que mejor le conviene según lo conversado. Vacío si todavía no se sabe.
+- servicio: el que mejor le conviene según lo conversado. "a-medida" si pide una app o un sistema propio. "ninguno" si todavía no se sabe.
+- ejemplo: los mensajes del ejemplo con su negocio, o vacío.
+- contacto: true o false, según CUANDO QUIERE AVANZAR.
 - opciones: 2 o 3 respuestas cortas (máximo 6 palabras) que la persona podría tocar para contestarte o seguir. Van en primera persona, como si las escribiera ella. Si hiciste una pregunta, deben contestarla con algo creíble, sin espacios por llenar. Son mensajes, no botones: nada de "Ir al formulario" ni "Abrir WhatsApp". Vacío si tema es "fuera".`;
 
 /** Muestran el tono. Van aparte porque REGLAS se usa para detectar si el modelo recita sus instrucciones. */
@@ -67,7 +81,16 @@ Tú: De próceres no sé tanto como de clientes sin responder.`;
 
 export const instrucciones = () => `${REGLAS}\n\n${EJEMPLOS}\n\nINFORMACIÓN\n${conocimiento()}`;
 
-const IDS = SERVICIOS.map((s) => s.id);
+/** Lo que cambia en cada mensaje. Va al final para que el resto del texto se pueda reutilizar entre llamadas. */
+export function momento(datos: string, ahora = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('es-VE', { timeZone: 'America/Caracas', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', hourCycle: 'h23' }).formatToParts(ahora).map((x) => [x.type, x.value]));
+  const h = Number(p.hour), finde = /^(s[áa]b|dom)/i.test(p.weekday);
+  const parte = h < 5 ? 'de madrugada' : h < 12 ? 'por la mañana' : h < 19 ? 'por la tarde' : 'de noche';
+  return `# AHORA MISMO
+En Venezuela es ${p.weekday} ${p.day} de ${p.month}, ${parte}. ${!finde && h >= 8 && h < 17 ? 'Es horario de oficina.' : 'El equipo está fuera de horario: responde el siguiente día hábil.'} Usa este dato solo si preguntan por el horario o si contacto = true. En cualquier otro mensaje, no hables de horarios, feriados ni de cuándo escribe el equipo.${datos === 'enviado' ? '\nLa persona ya envió sus datos al equipo desde el chat. No se los vuelvas a pedir y pon contacto = false.' : datos === 'pide' ? '\nEl espacio para dejar sus datos ya está abierto y a la vista. No lo menciones otra vez salvo que pregunte cómo seguir: contesta lo que preguntó.' : ''}`;
+}
+
+const IDS = [...SERVICIOS.map((s) => s.id), A_MEDIDA];
 
 export const ESQUEMA = {
   type: 'object',
@@ -77,15 +100,18 @@ export const ESQUEMA = {
     negocio: { type: 'string' }, ciudad: { type: 'string' }, problema: { type: 'string' },
     servicio: { type: 'string', enum: ['ninguno', ...IDS] },
     opciones: { type: 'array', items: { type: 'string' }, maxItems: 3 },
+    ejemplo: { type: 'array', maxItems: 6, items: { type: 'object', properties: { de: { type: 'string', enum: ['cliente', 'chatbot'] }, texto: { type: 'string' } }, required: ['de', 'texto'] } },
+    contacto: { type: 'boolean' },
   },
-  required: ['tema', 'respuesta', 'negocio', 'ciudad', 'problema', 'servicio', 'opciones'],
+  required: ['tema', 'respuesta', 'negocio', 'ciudad', 'problema', 'servicio', 'opciones', 'ejemplo', 'contacto'],
 };
 
 const corto = z.string().catch('').transform((s) => s.replace(/\s+/g, ' ').trim().slice(0, 90));
 const Salida = z.object({
   tema: z.enum(['negocio', 'charla', 'fuera']),
   respuesta: z.string().trim().min(1),
-  negocio: corto, ciudad: corto, problema: corto,
+  negocio: corto, ciudad: corto, problema: corto, contacto: z.boolean().catch(false),
+  ejemplo: z.array(z.object({ de: z.enum(['cliente', 'chatbot']), texto: z.string().trim().min(1) })).max(6).catch([]),
   servicio: z.string().catch('').transform((s) => ((IDS as string[]).includes(s) ? s : '')),
   opciones: z.array(z.string()).catch([]).transform((l) => l.map((x) => x.trim()).filter((x) => x && x.length <= 48 && !/\$?\bX+\b|\[|_{2,}|\.{3}|…/.test(x)).slice(0, 3)),
 });
@@ -117,7 +143,13 @@ export function problemaEn(respuesta: string, dicho: string): string | null {
 }
 
 export function leeSalida(texto: string | undefined) {
-  try { return Salida.parse(JSON.parse(texto ?? '')); } catch { return null; }
+  try {
+    const s = Salida.parse(JSON.parse(texto ?? ''));
+    if (!s.ejemplo.length || s.tema === 'fuera') return s;
+    // El ejemplo se escribe siempre igual, para que la página lo dibuje como una conversación.
+    const [cliente, chatbot] = (s.respuesta.match(/\b(the|your?|how|would|here|with|this|like)\b/gi) ?? []).length > 1 ? ['Customer', 'Your chatbot'] : ['Cliente', 'Tu chatbot'];
+    return { ...s, respuesta: [s.respuesta, ...s.ejemplo.map((m) => `${m.de === 'cliente' ? cliente : chatbot}: ${m.texto.replace(/\s+/g, ' ')}`)].join('\n') };
+  } catch { return null; }
 }
 
 export function fichaDe(s: z.infer<typeof Salida>, antes: Ficha): Ficha {

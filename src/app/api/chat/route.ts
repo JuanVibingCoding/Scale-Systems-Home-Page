@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { z } from 'zod';
-import { ESQUEMA, MAX_FUERA, MAX_MENSAJE, MAX_TURNOS, esAutentica, fichaDe, instrucciones, leeSalida, problemaEn, sella, type Estado } from '@/lib/asistente';
+import { ESQUEMA, MAX_FUERA, MAX_MENSAJE, MAX_TURNOS, esAutentica, fichaDe, instrucciones, leeSalida, momento, problemaEn, sella, type Estado } from '@/lib/asistente';
 import { FICHA_VACIA } from '@/lib/charla-tipos';
 import { createRateLimiter, getClientIp } from '@/lib/rate-limit';
 
@@ -19,6 +19,8 @@ const Cuerpo = z.object({
     ficha: z.object({ negocio: z.string().max(90), ciudad: z.string().max(90), problema: z.string().max(90), servicio: z.string().max(30) }),
     sello: z.string().max(100),
   }).nullish(),
+  /** La página avisa que la persona ya ve el espacio para dejar sus datos, o ya los envió. Solo cambia el tono: no da ningún permiso. */
+  datos: z.enum(['', 'pide', 'enviado']).optional().default(''),
 });
 
 const porMinuto = createRateLimiter(60_000, 10);
@@ -45,12 +47,12 @@ export async function POST(request: NextRequest) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return NextResponse.json({ error: 'El asistente no está disponible.' }, { status: 503 });
 
-  const { mensaje, estado } = datos.data;
+  const { mensaje, estado, datos: avance } = datos.data;
   const antes: Estado = estado && esAutentica(estado) ? { charla: estado.charla, fuera: estado.fuera, ficha: estado.ficha } : { charla: [], fuera: 0, ficha: FICHA_VACIA };
 
-  const contesta = (respuesta: string, extra: { ficha?: Estado['ficha']; opciones?: string[]; fuera?: number; fin?: boolean } = {}) =>
+  const contesta = (respuesta: string, extra: { ficha?: Estado['ficha']; opciones?: string[]; fuera?: number; fin?: boolean; contacto?: boolean } = {}) =>
     NextResponse.json({
-      respuesta, opciones: extra.opciones ?? [], fin: extra.fin ?? false,
+      respuesta, opciones: extra.opciones ?? [], fin: extra.fin ?? false, contacto: avance !== 'enviado' && (extra.contacto ?? extra.fin ?? false),
       estado: sella({
         charla: [...antes.charla, { de: 'persona' as const, texto: mensaje }, { de: 'scale' as const, texto: respuesta }].slice(-MAX_TURNOS * 2),
         fuera: extra.fuera ?? antes.fuera, ficha: extra.ficha ?? antes.ficha,
@@ -63,6 +65,7 @@ export async function POST(request: NextRequest) {
   const dicho = [...antes.charla.filter((m) => m.de === 'persona').map((m) => m.texto), mensaje].join('\n');
   const contents = [...antes.charla, { de: 'persona', texto: mensaje }].map((m) => ({ role: m.de === 'persona' ? 'user' : 'model', parts: [{ text: m.texto }] }));
 
+  const sistema = `${SISTEMA}\n\n${momento(avance)}`;
   const ia = new GoogleGenAI({ apiKey });
   const limite = Date.now() + 24_000;
   let aviso = '', descartes = 0, saturado = false;
@@ -72,20 +75,20 @@ export async function POST(request: NextRequest) {
         model: MODELOS[k],
         contents,
         config: {
-          systemInstruction: aviso ? `${SISTEMA}\n\nTu intento anterior se descartó porque ${aviso}. Escríbelo de otra manera.` : SISTEMA,
-          maxOutputTokens: 1200, temperature: 0.9, responseMimeType: 'application/json', responseJsonSchema: ESQUEMA,
+          systemInstruction: aviso ? `${sistema}\n\nTu intento anterior se descartó porque ${aviso}. Escríbelo de otra manera.` : sistema,
+          maxOutputTokens: 3000, temperature: 0.9, responseMimeType: 'application/json', responseJsonSchema: ESQUEMA,
           thinkingConfig: { thinkingLevel: ThinkingLevel.LOW }, abortSignal: AbortSignal.timeout(Math.min(9_000, limite - Date.now())),
         },
       });
       const s = leeSalida(r.text);
-      const mal = s ? problemaEn(s.respuesta, dicho) : 'no tenía el formato pedido';
+      const mal = s ? problemaEn(s.respuesta, dicho) : `no tenía el formato pedido (${r.candidates?.[0]?.finishReason})`;
       if (s && !mal) {
         const fuera = s.tema === 'fuera';
-        return contesta(s.respuesta, { ficha: fuera ? antes.ficha : fichaDe(s, antes.ficha), opciones: fuera ? [] : s.opciones, fuera: antes.fuera + (fuera ? 1 : 0) });
+        return contesta(s.respuesta, { ficha: fuera ? antes.ficha : fichaDe(s, antes.ficha), opciones: fuera ? [] : s.opciones, contacto: !fuera && s.contacto, fuera: antes.fuera + (fuera ? 1 : 0) });
       }
       console.warn(`Respuesta descartada (${MODELOS[k]}): ${mal}`);
       aviso = mal!;
-      if (++descartes >= 2) return contesta('Con esa no te quiero dar un dato equivocado. Mejor que te la responda el equipo por WhatsApp.');
+      if (++descartes > 2) return contesta('Con esa no te quiero dar un dato equivocado. Déjame aquí tu nombre y tu WhatsApp, y te la responde el equipo.', { contacto: true });
     } catch (error) {
       const codigo = (error as { status?: number }).status;
       console.error(`Falló ${MODELOS[k]}:`, codigo ?? (error instanceof Error ? error.name : error));

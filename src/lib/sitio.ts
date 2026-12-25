@@ -1,6 +1,7 @@
 /** Datos del negocio en un solo lugar. Cambia aquí y se actualiza en toda la web. */
 export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://scalesystems.dev';
 export const NOMBRE = 'Scale Systems';
+export const DESCRIPCION = 'Hacemos páginas web, automatizaciones y chatbots con IA para negocios de Venezuela. Cuéntanos qué te frena y te decimos por dónde empezar. Diagnóstico gratis.';
 export const CORREO = 'contacto@scalesystems.dev';
 export const TELEFONO = '+58 422 485 5778';
 export const TEL_E164 = '+584224855778';

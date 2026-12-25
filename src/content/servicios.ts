@@ -10,6 +10,8 @@ export const PROCESOS: { etapas: Par[]; plazo: string }[] = [
 ];
 
 export const PREGUNTAS_INICIO: Pregunta[] = [
+  { q: '¿Qué es Scale Systems?', a: 'Scale Systems es una agencia de Valencia, Venezuela. Hace páginas web, automatización de procesos y chatbots con IA para negocios de Venezuela. El equipo suma más de 25 años haciendo páginas web.' },
+  { q: '¿Cuánto cuestan sus servicios?', a: 'Los chatbots con IA cuestan desde $97 al mes. Las páginas web y la automatización se cobran por proyecto. El diagnóstico es gratis y sales con una propuesta concreta.' },
   { q: 'Ya tengo Instagram. ¿Necesito una página?', a: 'Las redes sirven para que te conozcan. Una página te da control sobre tus datos, tu diseño y la forma de comprar, sin depender del algoritmo.' },
   { q: 'Mi página no trae clientes. ¿Qué harían?', a: 'Empezamos con una auditoría de velocidad, experiencia y estructura. Después rediseñamos sobre lo que ya funciona.' },
   { q: '¿Tengo que cambiar mis herramientas?', a: 'No necesariamente. Conectamos las que ya usas y solo recomendamos cambiar una cuando no se puede integrar.' },
@@ -34,7 +36,7 @@ export const SERVICIO: Record<string, Servicio> = {
   'diseno-web': {
     meta: { titulo: 'Diseño web a la medida en Venezuela', descripcion: 'Páginas web y tiendas en línea a la medida para negocios de Venezuela: rápidas, preparadas para Google y conectadas con WhatsApp. +25 años haciendo páginas web.' },
     h1: 'Una página que atiende, muestra y vende por ti',
-    entrada: 'Diseñamos tu página desde cero o rehacemos la que tienes. Rápida, a la medida de tu negocio y pensada para que el visitante compre, agende o te escriba.',
+    entrada: 'Diseñamos páginas web a la medida para negocios de Venezuela, desde cero o a partir de la página que ya tienes: rápidas y pensadas para que el visitante compre, agende o te escriba.',
     cta: 'Cotizar mi página',
     resumen: 'Páginas web y tiendas en línea a la medida, rediseño de sitios existentes y mantenimiento.',
     males: { titulo: 'Lo que pasa cuando solo tienes redes', lista: [
@@ -65,7 +67,7 @@ export const SERVICIO: Record<string, Servicio> = {
   automatizacion: {
     meta: { titulo: 'Automatización de procesos para empresas en Venezuela', descripcion: 'Conectamos WhatsApp, CRM, correo, inventario y facturación con la tasa del día para que nadie copie datos a mano. Diagnóstico gratis para negocios de Venezuela.' },
     h1: 'Deja de copiar datos de un lado a otro',
-    entrada: 'Conectamos WhatsApp, tu CRM, tu correo, tu página y tu facturación. El pedido entra una sola vez y el resto ocurre solo.',
+    entrada: 'Automatizamos procesos para empresas en Venezuela: conectamos WhatsApp, tu CRM, tu correo, tu página y tu facturación. El pedido entra una sola vez y el resto ocurre solo.',
     cta: 'Cotizar automatización',
     resumen: 'Conexión de WhatsApp, CRM, correo, inventario y facturación en bolívares con la tasa del día.',
     males: { titulo: 'Dónde se te va el tiempo', lista: [
@@ -96,7 +98,7 @@ export const SERVICIO: Record<string, Servicio> = {
   chatbots: {
     meta: { titulo: 'Chatbots con IA para WhatsApp en Venezuela', descripcion: 'Chatbots con inteligencia artificial entrenados con tu negocio. Responden, agendan y toman pedidos en WhatsApp, Instagram y tu página a cualquier hora. Desde $97 al mes.' },
     h1: 'Responde a tus clientes a cualquier hora',
-    entrada: 'Entrenamos un chatbot con tu catálogo, tus precios y tus políticas. Atiende en WhatsApp, Instagram y tu página, y te pasa los casos que necesitan una persona.',
+    entrada: 'Hacemos chatbots con IA para negocios de Venezuela, entrenados con tu catálogo, tus precios y tus políticas. Atienden en WhatsApp, Instagram y tu página, y te pasan los casos que necesitan una persona.',
     cta: 'Quiero un chatbot',
     resumen: 'Chatbots con inteligencia artificial para WhatsApp, Instagram y páginas web. Desde $97 al mes.',
     males: { titulo: 'Lo que cuesta no responder', lista: [

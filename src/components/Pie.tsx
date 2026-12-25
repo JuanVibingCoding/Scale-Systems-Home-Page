@@ -9,7 +9,7 @@ export default function Pie() {
         <div className="cols">
           <div>
             <Logo />
-            <p className="t2" style={{ marginTop: 18, maxWidth: '22em' }}>Páginas web, automatización y chatbots con IA para negocios de Venezuela.</p>
+            <p className="t2" style={{ marginTop: 18, maxWidth: '24em' }}>Scale Systems es una agencia de Valencia, Venezuela. Hacemos páginas web, automatización y chatbots con IA.</p>
           </div>
           <nav aria-label="Servicios">
             <h2>Servicios</h2>

@@ -54,7 +54,7 @@ export default function NosotrosPage() {
           <div>
             <nav className="miga ap" aria-label="Ruta"><Link href="/">Inicio</Link><span aria-hidden="true">/</span><span aria-current="page">Nosotros</span></nav>
             <h1><Pal>Dos generaciones haciendo páginas web</Pal></h1>
-            <p className="entrada t2 ap" style={n(3)}>Scale Systems es una agencia familiar de Valencia, Venezuela. Somos padre e hijo: uno pone más de 25 años de oficio y el otro, la inteligencia artificial.</p>
+            <p className="entrada t2 ap" style={n(3)}>Scale Systems es una agencia familiar de Valencia, Venezuela. Unimos más de 25 años haciendo páginas web con lo que hoy permite la inteligencia artificial.</p>
             <div className="fila-bt ap" style={n(4)}>
               <Pedir serv={-1}>Pedir diagnóstico</Pedir>
               <a className="bt sv" href={whatsapp('Hola, quiero hablar con ustedes.')}>Escribir por WhatsApp</a>

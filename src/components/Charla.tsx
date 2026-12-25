@@ -7,7 +7,7 @@ import { envia, reinicia, useCharla } from '@/lib/charla';
 import { resumenDe } from '@/lib/charla-tipos';
 import { whatsapp } from '@/lib/sitio';
 
-const SALUDO = 'Hola, soy Scale. Cuéntame de tu negocio y vemos qué te serviría, o si todavía no necesitas nada.';
+const SALUDO = 'Hola, soy el asistente de Scale Systems. Cuéntame de tu negocio y vemos qué te serviría, o si todavía no necesitas nada.';
 const INICIOS = ['Vendo por Instagram y no doy abasto', '¿Cuánto cuesta un chatbot?', 'Mi página no trae clientes'];
 
 const HABLA = /^\**(cliente|customer|tu chatbot|your chatbot)\**:\**\s*/i;
@@ -29,7 +29,7 @@ export default function Charla({ enfoca, alCerrar }: { enfoca?: boolean; alCerra
   const campo = useRef<HTMLInputElement>(null);
   const lista = useRef<HTMLDivElement>(null);
   const resumen = resumenDe(ficha);
-  const saludo = `Hola, vengo de hablar con Scale en la página.${resumen ? `\n${resumen}` : ''}`;
+  const saludo = `Hola, vengo de hablar con el asistente de la página.${resumen ? `\n${resumen}` : ''}`;
   const sugeridas = mensajes.length ? opciones : INICIOS;
 
   useEffect(() => { if (enfoca) campo.current?.focus(); }, [enfoca]);
@@ -45,7 +45,7 @@ export default function Charla({ enfoca, alCerrar }: { enfoca?: boolean; alCerra
   return (
     <div className="charla">
       <div className="wh">
-        <span>Scale<small>Asistente con IA. Puede equivocarse.</small></span>
+        <span>Asistente de Scale Systems<small>Responde con IA. Puede equivocarse.</small></span>
         <span>
           {mensajes.length > 0 && <button type="button" className="nueva" onClick={reinicia} disabled={espera}>Reiniciar</button>}
           {alCerrar && (

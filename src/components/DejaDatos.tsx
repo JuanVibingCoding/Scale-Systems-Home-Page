@@ -28,7 +28,7 @@ export default function DejaDatos() {
     setFalta(f);
     if (f.nombre || f.contacto) { form.current?.querySelector<HTMLInputElement>(`[name=${f.nombre ? 'nombre' : 'contacto'}]`)?.focus(); return; }
     setEnviando(true); setError('');
-    const charla = mensajes.map((m) => `${m.de === 'persona' ? 'Persona' : 'Scale'}: ${m.texto}`).join('\n');
+    const charla = mensajes.map((m) => `${m.de === 'persona' ? 'Persona' : 'Asistente'}: ${m.texto}`).join('\n');
     const i = SERVICIOS.findIndex((s) => s.id === ficha.servicio);
     try {
       await enviaLead({ nombre, contacto, servicios: i < 0 ? [] : [i], mensaje: `Llegó por el asistente de la página.\n${resumenDe(ficha)}\n\nConversación:\n${charla.length > 4000 ? `…${charla.slice(-4000)}` : charla}`, trampa: String(d.get('sitio_web') ?? '') });
@@ -52,7 +52,7 @@ export default function DejaDatos() {
       {campo('nombre', 'Tu nombre', { autoComplete: 'name' })}
       {campo('contacto', 'WhatsApp o correo', { defaultValue: yaDicho })}
       <input name="sitio_web" tabIndex={-1} autoComplete="off" aria-hidden="true" className="oculto" />
-      {error && <p role="alert" className="falta">{error} Escríbenos por <a href={whatsapp(`Hola, vengo de hablar con Scale.\n${resumenDe(ficha)}`)}>WhatsApp</a>.</p>}
+      {error && <p role="alert" className="falta">{error} Escríbenos por <a href={whatsapp(`Hola, vengo de hablar con el asistente de la página.\n${resumenDe(ficha)}`)}>WhatsApp</a>.</p>}
       <button type="submit" className="bt ng chico" disabled={enviando}>{enviando ? 'Enviando…' : 'Enviar al equipo'}</button>
       <small>Se envía junto con esta conversación, para que no tengas que repetir nada.</small>
     </form>

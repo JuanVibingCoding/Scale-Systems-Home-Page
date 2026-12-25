@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Pal from '../Pal';
-import AbrirAsistente from '../AbrirAsistente';
 
 const DUDAS = [
   { q: '¿Tienen la blusa en talla M?', neg: 'Boutique Alma', a: 'Sí, quedan 4 y cuestan $45. ¿Te la enviamos o la retiras?', tipo: 'Venta', det: 'Toma el pedido y calcula el total', c: '#e2f56e', q2: 'Envío a Valencia', a2: 'Son $48 con el envío. ¿Confirmo tu pedido?' },
@@ -22,7 +21,7 @@ export default function Chatbots() {
           <div className="ap" role="group" aria-label="Preguntas de ejemplo" style={{ display: 'grid', gap: 10, justifyItems: 'start', marginTop: 30 }}>
             {DUDAS.map((x, i) => <button key={x.q} type="button" className="pil" aria-pressed={i === k} onClick={() => setK(i)}>{x.q}</button>)}
           </div>
-          <p className="ap t2" style={{ '--n': 1, marginTop: 26, maxWidth: '26em' } as React.CSSProperties}>Estas son de muestra. El nuestro sí te contesta de verdad: <AbrirAsistente className="mas" style={{ minHeight: 0, color: 'var(--t)' }}>pregúntale por Scale Systems</AbrirAsistente></p>
+          <p className="ap t2" style={{ '--n': 1, marginTop: 26, maxWidth: '26em' } as React.CSSProperties}>Estas son de muestra. El nuestro sí te contesta de verdad: <a href="#habla" style={{ color: 'var(--t)', fontWeight: 600 }}>habla con él</a>.</p>
         </div>
         <div className="ap fijo" aria-live="polite" style={{ '--n': 1, display: 'grid', gap: 14, color: '#10131f' } as React.CSSProperties}>
           <div style={{ background: '#dfe8d5', borderRadius: 34, overflow: 'hidden', minHeight: 344 }}>

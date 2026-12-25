@@ -5,6 +5,7 @@ import Servicios from '@/components/inicio/Servicios';
 import RedesOPagina from '@/components/inicio/RedesOPagina';
 import Automatizacion from '@/components/inicio/Automatizacion';
 import Chatbots from '@/components/inicio/Chatbots';
+import HablaConScale from '@/components/inicio/HablaConScale';
 import Noche from '@/components/inicio/Noche';
 import Trabajo from '@/components/inicio/Trabajo';
 import Proceso from '@/components/inicio/Proceso';
@@ -32,6 +33,7 @@ export default function HomePage() {
       <RedesOPagina />
       <Automatizacion />
       <Chatbots />
+      <HablaConScale />
       <Noche />
       <Trabajo />
       <Proceso />

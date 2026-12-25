@@ -10,8 +10,8 @@ export const LISTA = false;
 export const NOSOTROS_VISIBLE = LISTA || process.env.VERCEL_ENV !== 'production';
 
 export const PERSONAS = [
-  { nombre: '', pistaNombre: 'Nombre de tu padre', cargo: '', pistaCargo: 'Su cargo', foto: '', color: 'c1', texto: 'Más de 25 años haciendo páginas web.' },
-  { nombre: '', pistaNombre: 'Tu nombre', cargo: '', pistaCargo: 'Tu cargo', foto: '', color: 'c2', texto: 'Crea páginas y aplicaciones con inteligencia artificial.' },
+  { nombre: '', pistaNombre: 'Nombre de tu padre', cargo: 'Cofundador y director de desarrollo web', pistaCargo: 'Su cargo', foto: '', color: 'c1', texto: 'Experto en diseño y desarrollo web, con más de 25 años de experiencia.' },
+  { nombre: '', pistaNombre: 'Tu nombre', cargo: 'Cofundador y director de inteligencia artificial', pistaCargo: 'Tu cargo', foto: '', color: 'c2', texto: 'Experto en chatbots y desarrollo con inteligencia artificial.' },
 ];
 
 /** Años de lanzamiento públicos. El primero sale de los "más de 25 años" contados desde 2026. */

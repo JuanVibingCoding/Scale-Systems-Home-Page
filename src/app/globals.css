@@ -400,6 +400,7 @@
 .duo figure:hover .fm .c { transform: rotate(50deg) }
 .duo figcaption { padding: 18px 12px 0; display: grid; justify-items: start; gap: 8px; font-size: 17px; line-height: 1.4 }
 .duo figcaption b { font-size: 23px; letter-spacing: -.018em; line-height: 1.15 }
+.duo figcaption p { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--li); font-size: 19px; font-weight: 600; line-height: 1.3 }
 .camino { list-style: none; margin: 54px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); position: relative }
 .camino::before { content: ""; position: absolute; left: 0; right: 0; top: 73px; height: 4px; border-radius: 4px; background: #2f49f5; transform-origin: 0 0; transition: transform 1.5s var(--ea) .15s }
 .mv [data-ver]:not([data-en]) .camino::before { transform: scaleX(0) }
@@ -491,6 +492,7 @@
   .ret { border-radius: 21px }
   .duo figcaption { padding: 14px 8px 0; font-size: 16px }
   .duo figcaption b { font-size: 19px }
+  .duo figcaption p { font-size: 16px }
   .camino { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 36px }
   .camino::before { left: 9px; right: auto; top: 6px; bottom: 40px; width: 4px; height: auto }
   .mv [data-ver]:not([data-en]) .camino::before { transform: scaleY(0) }

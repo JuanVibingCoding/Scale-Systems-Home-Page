@@ -387,6 +387,34 @@
 .escribe i:nth-child(3) { animation-delay: .4s }
 @keyframes late { 50% { opacity: .25 } }
 
+/* ───────── Nosotros ───────── */
+.hueco { display: inline-block; border: 2px dashed currentColor; border-radius: 12px; padding: .2em .6em; font-weight: 500; letter-spacing: 0; line-height: 1.35; opacity: .85 }
+.dos.nos { grid-template-columns: 1fr 1.06fr; gap: 34px 56px }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; padding-bottom: 48px }
+.duo figure { margin: 0; border-radius: 40px; padding: 12px 12px 24px; transition: border-radius .5s var(--sp) }
+.duo figure:hover { border-radius: 24px }
+.duo figure:nth-child(2) { position: relative; top: 48px }
+.ret { aspect-ratio: .86; border-radius: 30px; overflow: hidden; background: var(--ti); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-size: 16px }
+.ret img { width: 100%; height: 100%; object-fit: cover }
+.ret .fm { width: 58%; height: auto }
+.duo figure:hover .fm .c { transform: rotate(50deg) }
+.duo figcaption { padding: 18px 12px 0; display: grid; justify-items: start; gap: 8px; font-size: 17px; line-height: 1.4 }
+.duo figcaption b { font-size: 23px; letter-spacing: -.018em; line-height: 1.15 }
+.camino { list-style: none; margin: 54px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); position: relative }
+.camino::before { content: ""; position: absolute; left: 0; right: 0; top: 73px; height: 4px; border-radius: 4px; background: #2f49f5; transform-origin: 0 0; transition: transform 1.5s var(--ea) .15s }
+.mv [data-ver]:not([data-en]) .camino::before { transform: scaleX(0) }
+.camino li { position: relative; padding-right: 22px }
+.camino b { display: block; height: 58px; font-size: clamp(30px, 3.2vw, 44px); letter-spacing: -.045em; line-height: 1; color: var(--t2) }
+.camino li::before { content: ""; position: absolute; left: 0; top: 64px; width: 22px; height: 22px; border-radius: 50%; background: var(--f); border: 4px solid #2f49f5 }
+.camino .nuestro b { color: var(--t) }
+.camino .nuestro::before { background: #e2f56e }
+.camino h3 { margin-top: 46px; font-size: 21px }
+.camino p { margin-top: 6px; font-size: 17px; line-height: 1.4 }
+.dos.historia { align-items: stretch }
+.parrafo { margin-top: 22px; font-size: 20px; line-height: 1.5; max-width: 32em }
+.historia blockquote { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 340px }
+.historia blockquote p { font-size: clamp(26px, 2.7vw, 38px); font-weight: 600; letter-spacing: -.025em; line-height: 1.18 }
+
 /* ───────── Movimiento de entrada ─────────
    Primera pantalla (.entra): animación de CSS, no espera a JavaScript.
    El resto: <html class="mv"> + data-en, que pone Entradas.tsx al hacer scroll. */
@@ -456,6 +484,21 @@
   .tabla tr { display: block; border-top: 1px solid var(--ln); padding: 14px 0 }
   .tabla tbody th, .tabla td { display: block; width: auto; border: 0; padding: 3px 0 }
   .notas { grid-template-columns: minmax(0, 1fr) }
+  .dos.nos { grid-template-columns: minmax(0, 1fr) }
+  .duo { gap: 10px; padding-bottom: 28px }
+  .duo figure { border-radius: 28px; padding: 8px 8px 18px }
+  .duo figure:nth-child(2) { top: 28px }
+  .ret { border-radius: 21px }
+  .duo figcaption { padding: 14px 8px 0; font-size: 16px }
+  .duo figcaption b { font-size: 19px }
+  .camino { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 36px }
+  .camino::before { left: 9px; right: auto; top: 6px; bottom: 40px; width: 4px; height: auto }
+  .mv [data-ver]:not([data-en]) .camino::before { transform: scaleY(0) }
+  .camino li { padding: 0 0 0 40px }
+  .camino li::before { top: 4px }
+  .camino b { height: auto; font-size: 32px }
+  .camino h3 { margin-top: 6px }
+  .historia blockquote { min-height: 240px }
   .art, .corta { width: calc(100% - 40px) }
   .corta { font-size: 18px; padding: 22px 24px }
   .art p, .art li { font-size: 18px }

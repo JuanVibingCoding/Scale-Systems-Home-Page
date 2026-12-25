@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Logo } from './Cabecera';
+import { NOSOTROS_VISIBLE } from '@/content/nosotros';
 import { CIUDAD, CORREO, REDES, SERVICIOS, TELEFONO, whatsapp } from '@/lib/sitio';
 
 export default function Pie() {
@@ -18,6 +19,7 @@ export default function Pie() {
           <nav aria-label="El sitio">
             <h2>Conócenos</h2>
             <ul>
+              {NOSOTROS_VISIBLE && <li><Link href="/nosotros">Nosotros</Link></li>}
               <li><Link href="/#trabajo">Trabajo</Link></li>
               <li><Link href="/#precios">Precios</Link></li>
               <li><Link href="/blog">Blog</Link></li>

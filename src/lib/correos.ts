@@ -1,14 +1,15 @@
-import { CORREO, SITE_URL } from './sitio';
+import { CIUDAD, SITE_URL, whatsapp } from './sitio';
 
 const escapa = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 /** Quita saltos de línea para usar un texto en el asunto. */
 export const unaLinea = (t: string) => t.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 80);
 
-function marco(titulo: string, cuerpo: string) {
+/** `previa` es el texto que se ve junto al asunto en la bandeja de entrada. */
+function marco(titulo: string, cuerpo: string, previa = '') {
   return `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:32px 16px;background:#f4f7fb;font-family:Figtree,Helvetica,Arial,sans-serif;color:#10131f">
+<body style="margin:0;padding:32px 16px;background:#f4f7fb;font-family:Figtree,Helvetica,Arial,sans-serif;color:#10131f">${previa && `<div style="display:none;max-height:0;overflow:hidden">${previa}</div>`}
 <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;margin:0 auto">
 <tr><td style="background:#10131f;border-radius:24px 24px 0 0;padding:26px 32px"><img src="${SITE_URL}/logos/ScaleSystemsLogo250.png" alt="Scale Systems" width="190" style="display:block"></td></tr>
 <tr><td style="background:#ffffff;border-radius:0 0 24px 24px;padding:30px 32px;font-size:16px;line-height:1.55"><h1 style="font-size:25px;line-height:1.2;margin:0 0 16px">${titulo}</h1>${cuerpo}</td></tr>
@@ -26,8 +27,21 @@ export function correoAviso(d: DatosLead, repetido: boolean, guardado: boolean) 
 ${guardado ? '' : '<p style="margin:18px 0 0;color:#b3261e">Este contacto no se pudo guardar en la base de datos. Conserva este correo.</p>'}`);
 }
 
+/** "Diseño web, Automatización, Chatbots con IA" pasa a "diseño web, automatización y chatbots con IA". */
+const enFrase = (s: string) => s.toLowerCase().replace(/\bia\b/g, 'IA').replace(/, ([^,]+)$/, ' y $1');
+
+const SIGUE = ['Leemos lo que nos contaste.', 'Te escribimos a este correo para acordar una conversación corta.', 'Sales con una propuesta concreta. El diagnóstico es gratis.'];
+
+/** Confirmación para la persona. No repite su mensaje: así nadie puede usar el formulario para mandar textos a terceros con nuestro nombre. */
 export function correoConfirmacion(d: DatosLead) {
-  return marco(`Gracias, ${escapa(d.nombre.split(/\s+/)[0])}`,
-    `<p style="margin:0 0 14px">Recibimos tu mensaje${d.servicios ? ` sobre <b>${escapa(d.servicios.toLowerCase())}</b>` : ''}. Te contactaremos en menos de 24 horas hábiles.</p>
-<p style="margin:0;color:#4d5568">Este correo es automático. Si quieres agregar algo, escríbenos a <a href="mailto:${CORREO}" style="color:#2f49f5">${CORREO}</a>.</p>`);
+  const pila = d.nombre.split(/\s+/)[0];
+  const saludo = /^[\p{L}'’-]{2,30}$/u.test(pila) ? `Gracias, ${escapa(pila)}` : 'Gracias por escribirnos';
+  const sobre = d.servicios ? ` sobre <b>${escapa(enFrase(d.servicios))}</b>` : '';
+  return marco(saludo,
+    `<p style="margin:0 0 26px">Recibimos tu mensaje${sobre}. Te contactaremos en menos de 24 horas hábiles.</p>
+<h2 style="font-size:18px;line-height:1.3;margin:0 0 12px">Qué sigue</h2>
+<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 26px">${SIGUE.map((x, i) => `<tr><td style="width:32px;padding:0 0 12px;vertical-align:top;font-size:16px;line-height:1.5;font-weight:700;color:#2f49f5">${i + 1}</td><td style="padding:0 0 12px;vertical-align:top;font-size:16px;line-height:1.5">${x}</td></tr>`).join('')}</table>
+<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;background:#edf2fa;border-radius:18px"><tr><td style="padding:22px 24px;font-size:16px;line-height:1.5"><p style="margin:0 0 16px">¿Quieres agregar algo o te urge?</p><a href="${escapa(whatsapp('Hola, acabo de llenar el formulario de la página y quiero agregar algo.'))}" style="display:inline-block;background:#03fa6e;color:#10131f;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:27px">Escribir por WhatsApp</a></td></tr></table>
+<p style="margin:26px 0 0;font-size:14px;color:#4d5568">Este correo es automático y no recibe respuestas.<br>Scale Systems, ${CIUDAD}. <a href="${SITE_URL}" style="color:#2f49f5">${SITE_URL.replace(/^https?:\/\//, '')}</a></p>`,
+    'Te contactaremos en menos de 24 horas hábiles. Mira qué sigue.');
 }

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { Resend } from 'resend';
 import { correoAviso, correoConfirmacion, unaLinea, type DatosLead } from '@/lib/correos';
 import { createRateLimiter, getClientIp } from '@/lib/rate-limit';
-import { CORREO, SERVICIOS } from '@/lib/sitio';
+import { SERVICIOS } from '@/lib/sitio';
 import { getSupabase } from '@/lib/supabase';
 import { avisaTelegram } from '@/lib/telegram';
 
@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
     avisado = (await telegram) || avisado;
     if (d.email && (guardado || avisado)) {
       try {
-        await envia(resend, { from: `Scale Systems <${NO_REPLY_EMAIL}>`, replyTo: CORREO, to: [d.email], subject: 'Recibimos tu mensaje', html: correoConfirmacion(lead) });
+        await envia(resend, { from: `Scale Systems <${NO_REPLY_EMAIL}>`, to: [d.email], subject: 'Recibimos tu mensaje', html: correoConfirmacion(lead) });
       } catch (e) {
         console.error('Error al enviar la confirmación:', e);
       }

@@ -94,6 +94,12 @@ try {
   await lead({ email: 'malo@correo.com', name: '<img src=x onerror=1>', message: '<script>alert(1)</script>' });
   es('el HTML de la persona va escapado', correos.length === 2 && !correos.some((c) => /<script|<img src=x/.test(c.html)), correos);
 
+  correos.length = 0;
+  await lead({ email: 'copia@correo.com', name: 'https://malo.test gana', message: 'texto ajeno', services: ['web-dev', 'automation', 'ai-agents'] });
+  const conf = correos.find((c) => [c.to].flat()[0] === 'copia@correo.com');
+  if (process.env.GUARDA) (await import('node:fs')).writeFileSync(process.env.GUARDA, conf.html.replace('Gracias por escribirnos', 'Gracias, Juan'));
+  es('confirmación: no repite textos ajenos y nombra bien los servicios', conf && !conf.html.includes('malo.test') && !conf.html.includes('texto ajeno') && conf.html.includes('diseño web, automatización y chatbots con IA') && conf.html.includes('wa.me/') && !conf.html.includes('contacto@'), conf);
+
   fallaCorreo = true;
   r = await lead({ email: 'b@correo.com' });
   es('sin correo pero con base: aceptado', r.s === 200, r);

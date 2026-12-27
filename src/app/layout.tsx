@@ -5,7 +5,7 @@ import { DESCRIPCION, NOMBRE, SITE_URL } from '@/lib/sitio';
 
 const figtree = Figtree({ subsets: ['latin'], display: 'swap', variable: '--font-figtree' });
 
-const TITULO = 'Diseño web, automatización y chatbots con IA en Venezuela | Scale Systems';
+const TITULO = 'Diseño web, automatización y chatbots en Valencia, Venezuela | Scale Systems';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

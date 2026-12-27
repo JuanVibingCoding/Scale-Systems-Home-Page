@@ -11,6 +11,7 @@ export const PROCESOS: { etapas: Par[]; plazo: string }[] = [
 
 export const PREGUNTAS_INICIO: Pregunta[] = [
   { q: '¿Qué es Scale Systems?', a: 'Scale Systems es una agencia de Valencia, Venezuela. Hace páginas web, automatización de procesos y chatbots con IA para negocios de Venezuela. El equipo suma más de 25 años haciendo páginas web.' },
+  { q: '¿Trabajan solo en Valencia?', a: 'No. Estamos en Valencia, Carabobo, y trabajamos con negocios de toda Venezuela.' },
   { q: '¿Cuánto cuestan sus servicios?', a: 'Depende de lo que necesites. Las páginas web y la automatización se cobran por proyecto. El precio de un chatbot depende de cuánto te escriben y de lo que deba hacer. El diagnóstico es gratis y sales con una propuesta concreta.' },
   { q: 'Ya tengo Instagram. ¿Necesito una página?', a: 'Las redes sirven para que te conozcan. Una página te da control sobre tus datos, tu diseño y la forma de comprar, sin depender del algoritmo.' },
   { q: 'Mi página no trae clientes. ¿Qué harían?', a: 'Empezamos con una auditoría de velocidad, experiencia y estructura. Después rediseñamos sobre lo que ya funciona.' },
@@ -34,9 +35,9 @@ export interface Servicio {
 
 export const SERVICIO: Record<string, Servicio> = {
   'diseno-web': {
-    meta: { titulo: 'Diseño web a la medida en Venezuela', descripcion: 'Páginas web y tiendas en línea a la medida para negocios de Venezuela: rápidas, preparadas para Google y conectadas con WhatsApp. +25 años haciendo páginas web.' },
+    meta: { titulo: 'Diseño de páginas web en Valencia, Venezuela', descripcion: 'Agencia de diseño web en Valencia, Carabobo. Páginas y tiendas en línea a la medida, rápidas y preparadas para Google. +25 años haciendo páginas web.' },
     h1: 'Una página que atiende, muestra y vende por ti',
-    entrada: 'Diseñamos páginas web a la medida para negocios de Venezuela, desde cero o a partir de la página que ya tienes: rápidas y pensadas para que el visitante compre, agende o te escriba.',
+    entrada: 'Somos una agencia de Valencia, Carabobo. Diseñamos páginas web a la medida para negocios de toda Venezuela, desde cero o a partir de la página que ya tienes: rápidas y pensadas para que el visitante compre, agende o te escriba.',
     cta: 'Cotizar mi página',
     resumen: 'Páginas web y tiendas en línea a la medida, rediseño de sitios existentes y mantenimiento.',
     males: { titulo: 'Lo que pasa cuando solo tienes redes', lista: [
@@ -65,9 +66,9 @@ export const SERVICIO: Record<string, Servicio> = {
     ],
   },
   automatizacion: {
-    meta: { titulo: 'Automatización de procesos para empresas en Venezuela', descripcion: 'Conectamos WhatsApp, CRM, correo, inventario y facturación con la tasa del día para que nadie copie datos a mano. Diagnóstico gratis para negocios de Venezuela.' },
+    meta: { titulo: 'Automatización de procesos en Valencia, Venezuela', descripcion: 'Conectamos WhatsApp, CRM, correo, inventario y facturación con la tasa del día para que nadie copie datos a mano. Diagnóstico gratis en Valencia y todo el país.' },
     h1: 'Deja de copiar datos de un lado a otro',
-    entrada: 'Automatizamos procesos para empresas en Venezuela: conectamos WhatsApp, tu CRM, tu correo, tu página y tu facturación. El pedido entra una sola vez y el resto ocurre solo.',
+    entrada: 'Automatizamos procesos para empresas de Valencia y de toda Venezuela: conectamos WhatsApp, tu CRM, tu correo, tu página y tu facturación. El pedido entra una sola vez y el resto ocurre solo.',
     cta: 'Cotizar automatización',
     resumen: 'Conexión de WhatsApp, CRM, correo, inventario y facturación en bolívares con la tasa del día.',
     males: { titulo: 'Dónde se te va el tiempo', lista: [
@@ -96,9 +97,9 @@ export const SERVICIO: Record<string, Servicio> = {
     ],
   },
   chatbots: {
-    meta: { titulo: 'Chatbots con IA para WhatsApp en Venezuela', descripcion: 'Chatbots con inteligencia artificial entrenados con tu negocio. Responden, agendan y toman pedidos en WhatsApp, Instagram y tu página a cualquier hora. Diagnóstico gratis.' },
+    meta: { titulo: 'Chatbots con IA para WhatsApp en Valencia, Venezuela', descripcion: 'Chatbots con IA para negocios de Valencia y toda Venezuela. Responden, agendan y toman pedidos en WhatsApp, Instagram y tu página. Diagnóstico gratis.' },
     h1: 'Responde a tus clientes a cualquier hora',
-    entrada: 'Hacemos chatbots con IA para negocios de Venezuela, entrenados con tu catálogo, tus precios y tus políticas. Atienden en WhatsApp, Instagram y tu página, y te pasan los casos que necesitan una persona.',
+    entrada: 'Hacemos chatbots con IA para negocios de Valencia y de toda Venezuela, entrenados con tu catálogo, tus precios y tus políticas. Atienden en WhatsApp, Instagram y tu página, y te pasan los casos que necesitan una persona.',
     cta: 'Quiero un chatbot',
     resumen: 'Chatbots con inteligencia artificial para WhatsApp, Instagram y páginas web. El precio sale en el diagnóstico, que es gratis.',
     males: { titulo: 'Lo que cuesta no responder', lista: [

@@ -86,7 +86,7 @@ export default function Portada() {
       <Particulas onda={onda} />
       <div className="w cen entra">
         <h1><Pal corte="frena.">Escribe qué te frena. Mira cómo lo resolvemos.</Pal></h1>
-        <p className="ap" style={{ '--n': 3, fontSize: 20, margin: '18px auto 28px', maxWidth: '46em' } as React.CSSProperties}>Hacemos páginas web, automatizaciones y chatbots con IA para negocios de Venezuela.</p>
+        <p className="ap" style={{ '--n': 3, fontSize: 20, margin: '18px auto 28px', maxWidth: '46em' } as React.CSSProperties}>Somos una agencia de Valencia. Hacemos páginas web, automatizaciones y chatbots con IA para negocios de toda Venezuela.</p>
         <form className="campo ap" style={{ '--n': 4 } as React.CSSProperties} onSubmit={manda}>
           <label htmlFor="frena" className="oculto">Escribe qué te frena en tu negocio</label>
           <input id="frena" type="text" autoComplete="off" maxLength={300} placeholder="Escribe qué te frena en tu negocio" value={txt} onChange={(e) => { para(); setTxt(e.target.value); setSel(-1); }} />

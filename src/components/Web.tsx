@@ -15,7 +15,7 @@ const NEGOCIO = {
       logo: `${SITE_URL}/logos/scale-systems-icono.png`, image: `${SITE_URL}/og.png`, description: DESCRIPCION,
       email: CORREO, telephone: TEL_E164,
       address: { '@type': 'PostalAddress', addressLocality: 'Valencia', addressRegion: 'Carabobo', addressCountry: 'VE' },
-      areaServed: { '@type': 'Country', name: 'Venezuela' },
+      areaServed: [{ '@type': 'City', name: 'Valencia', containedInPlace: { '@type': 'State', name: 'Carabobo' } }, { '@type': 'Country', name: 'Venezuela' }],
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: CORREO, telephone: TEL_E164, availableLanguage: 'es', areaServed: 'VE' },
       ...(REDES.length && { sameAs: REDES.map((r) => r.url) }),
       hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Servicios', itemListElement: SERVICIOS.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.nombre, description: SERVICIO[s.id].resumen, url: `${SITE_URL}/servicio/${s.id}` } })) },

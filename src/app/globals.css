@@ -456,6 +456,9 @@
 .entra .pal { display: inline-block; animation: palabra .9s var(--ea) backwards; animation-delay: calc(var(--n) * 55ms) }
 .entra .ap { animation: sale 1s var(--ea) backwards; animation-delay: calc(var(--n, 0) * 110ms) }
 @keyframes palabra { from { opacity: 0; transform: translateY(.4em); filter: blur(8px) } }
+/* El párrafo principal se ve desde el primer instante: con opacidad 0, Google cuenta la carga hasta que termina la entrada. */
+.entra p.ap { animation-name: desliza }
+@keyframes desliza { from { transform: translateY(18px) } }
 @keyframes sale { from { opacity: 0; transform: translateY(34px) scale(.985) } }
 .mv [data-ver] .pal { display: inline-block; opacity: 0; transform: translateY(.4em); filter: blur(8px); transition: opacity .6s var(--ea), transform .9s var(--ea), filter .6s; transition-delay: calc(var(--n) * 55ms) }
 .mv [data-en] .pal { opacity: 1; transform: none; filter: none }

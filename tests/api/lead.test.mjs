@@ -8,9 +8,9 @@ import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 
 const PUERTO = 3177, FALSO = 3178;
-const filas = [], correos = [];
+const filas = [], correos = [], avisos = [];
 let guion = [], pedidos = [];
-let fallaDb = false, fallaCorreo = false, exigeCorreo = false, cuelgaDb = false;
+let telegram = 'bien', fallaDb = false, fallaCorreo = false, exigeCorreo = false, cuelgaDb = false;
 
 const falso = createServer(async (req, res) => {
   let cuerpo = '';
@@ -21,6 +21,12 @@ const falso = createServer(async (req, res) => {
     if (fallaCorreo) return json(500, { name: 'application_error', message: 'caído' });
     correos.push(JSON.parse(cuerpo));
     return json(200, { id: 'x' });
+  }
+  if (url.pathname === '/bot123:prueba/sendMessage') {
+    if (telegram === 'cuelga') return;
+    if (telegram === 'falla') return json(403, { ok: false, description: 'bot bloqueado' });
+    avisos.push(JSON.parse(cuerpo));
+    return json(200, { ok: true });
   }
   if (url.pathname.includes(':generateContent')) {
     pedidos.push({ modelo: url.pathname.match(/models\/([^:]+)/)[1], ...JSON.parse(cuerpo) });
@@ -45,7 +51,7 @@ const falso = createServer(async (req, res) => {
 }).listen(FALSO);
 
 const web = spawn('npx', ['next', 'start', '-p', PUERTO], {
-  env: { ...process.env, SUPABASE_URL: `http://localhost:${FALSO}`, SUPABASE_SECRET_KEY: 'prueba', RESEND_API_KEY: 're_prueba', RESEND_BASE_URL: `http://localhost:${FALSO}`, NOTIFY_EMAILS: 'equipo@prueba.test', GEMINI_API_KEY: 'prueba', GEMINI_MODEL: '', GOOGLE_GEMINI_BASE_URL: `http://localhost:${FALSO}` },
+  env: { ...process.env, SUPABASE_URL: `http://localhost:${FALSO}`, SUPABASE_SECRET_KEY: 'prueba', RESEND_API_KEY: 're_prueba', RESEND_BASE_URL: `http://localhost:${FALSO}`, NOTIFY_EMAILS: 'equipo@prueba.test', TELEGRAM_BOT_TOKEN: '123:prueba', TELEGRAM_CHAT_ID: '42', TELEGRAM_API_URL: `http://localhost:${FALSO}`, GEMINI_API_KEY: 'prueba', GEMINI_MODEL: '', GOOGLE_GEMINI_BASE_URL: `http://localhost:${FALSO}` },
   stdio: process.env.VER ? 'inherit' : 'ignore', detached: true,
 });
 
@@ -91,13 +97,32 @@ try {
   fallaCorreo = true;
   r = await lead({ email: 'b@correo.com' });
   es('sin correo pero con base: aceptado', r.s === 200, r);
-  fallaDb = true;
+  fallaDb = true; telegram = 'falla';
   r = await lead({ email: 'c@correo.com' });
   es('si falla todo, lo dice', r.s === 502, r);
   fallaCorreo = false;
   r = await lead({ email: 'd@correo.com' });
   es('sin base pero con correo: aceptado', r.s === 200, r);
-  fallaDb = false;
+  fallaDb = false; telegram = 'bien';
+
+  avisos.length = 0;
+  await lead({ phone: '0412 555 0177', company: 'Café\nLa Loma', services: ['web-dev'], message: '<b>Hola</b> *necesito* una página' });
+  const av = avisos[0];
+  es('Telegram: llega con los datos y el enlace de WhatsApp', avisos.length === 1 && av.chat_id === '42' && !av.parse_mode && av.text.includes('Nombre: Ana Pérez') && av.text.includes('Empresa: Café La Loma') && av.text.includes('Diseño web') && av.text.includes('<b>Hola</b> *necesito*') && av.text.includes('https://wa.me/584125550177'), avisos);
+  avisos.length = 0;
+  await lead({ email: 'largo@correo.com', message: 'a'.repeat(5000) });
+  es('Telegram: un mensaje enorme se recorta', avisos[0]?.text.length < 4096 && avisos[0].text.includes('sigue en el correo'), avisos[0]?.text.length);
+  fallaCorreo = fallaDb = true;
+  es('solo Telegram funciona: aceptado', (await lead({ email: 't1@correo.com' })).s === 200);
+  telegram = 'falla';
+  es('correo, base y Telegram caídos: lo dice', (await lead({ email: 't2@correo.com' })).s === 502);
+  fallaCorreo = fallaDb = false; telegram = 'cuelga';
+  const t0 = Date.now();
+  r = await lead({ email: 't3@correo.com' });
+  es('Telegram no responde: el correo sale y no espera más de 6 s', r.s === 200 && Date.now() - t0 < 6000, { r, ms: Date.now() - t0 });
+  telegram = 'bien'; avisos.length = 0;
+  await lead({ email: 'robot2@correo.com', _hp: 'x' });
+  es('Telegram: los robots no avisan', avisos.length === 0, avisos);
 
   es('sin mensaje: aceptado', (await lead({ email: 'e@correo.com', message: '' })).s === 200);
   es('correo inválido: 400', (await lead({ email: 'mal' })).s === 400);

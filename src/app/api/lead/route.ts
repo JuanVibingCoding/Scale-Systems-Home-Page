@@ -5,6 +5,7 @@ import { correoAviso, correoConfirmacion, unaLinea, type DatosLead } from '@/lib
 import { createRateLimiter, getClientIp } from '@/lib/rate-limit';
 import { CORREO, SERVICIOS } from '@/lib/sitio';
 import { getSupabase } from '@/lib/supabase';
+import { avisaTelegram } from '@/lib/telegram';
 
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'contacto@resend.scalesystems.dev';
 const NO_REPLY_EMAIL = 'no-reply@resend.scalesystems.dev';
@@ -95,6 +96,9 @@ export async function POST(request: NextRequest) {
     console.error('Error de conexión con Supabase:', e);
   }
 
+  // Sale a la vez que el correo. Si uno falla, queda el otro.
+  const telegram = avisaTelegram(lead, repetido);
+
   if (process.env.RESEND_API_KEY) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     try {
@@ -107,6 +111,7 @@ export async function POST(request: NextRequest) {
     } catch (e) {
       console.error('Error al avisar al equipo:', e);
     }
+    avisado = (await telegram) || avisado;
     if (d.email && (guardado || avisado)) {
       try {
         await envia(resend, { from: `Scale Systems <${NO_REPLY_EMAIL}>`, replyTo: CORREO, to: [d.email], subject: 'Recibimos tu mensaje', html: correoConfirmacion(lead) });
@@ -116,6 +121,7 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  avisado = (await telegram) || avisado;
   // Solo decimos "recibido" si el contacto quedó en algún lado.
   if (!guardado && !avisado) return NextResponse.json({ error: 'No pudimos enviar tu mensaje.' }, { status: 502 });
   return NextResponse.json({ success: true });

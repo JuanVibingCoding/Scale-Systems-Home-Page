@@ -5,9 +5,9 @@ import { Chat, Flujo, PaginaCafe } from '../piezas';
 import { SERVICIOS } from '@/lib/sitio';
 
 const TARJETAS = [
-  { d: 'A la medida de tu negocio, para que el visitante compre, agende o te escriba.', l: ['Desde cero o rediseño', 'Rápida y preparada para Google', 'Con mantenimiento, si lo quieres'], cta: 'Quiero una página', mas: 'Qué incluye el diseño web', v: <PaginaCafe /> },
-  { d: 'Tus herramientas conectadas, para que nadie copie datos de un lado a otro.', l: ['CRM, correo, web y facturación', 'En bolívares con la tasa del día', 'Si se va la conexión, retoma sola'], cta: 'Quiero automatizar', mas: 'Qué incluye la automatización', v: <Flujo pasos={[['mensaje', 'WhatsApp', 'Piden una cita'], ['agenda', 'Agenda', 'Reserva la hora'], ['aviso', 'Aviso', 'Un día antes']]} /> },
-  { d: 'Entrenados con tu información para responder, agendar y tomar pedidos.', l: ['WhatsApp, Instagram y tu página', 'A cualquier hora, también feriados', 'Lo difícil pasa a tu equipo'], cta: 'Quiero un chatbot', mas: 'Qué incluye un chatbot', v: <Chat negocio="Tienda de repuestos" mensajes={['¿Tienen frenos para Corolla 2014?', 'Sí, a $28 el juego. ¿Te los apartamos?']} /> },
+  { d: 'A la medida de tu negocio, para que el visitante compre, agende o te escriba.', l: ['Desde cero o rediseño', 'Rápida y preparada para Google', 'Con mantenimiento, si lo quieres'], cta: 'Quiero una página', mas: 'Ver más de diseño web', v: <PaginaCafe /> },
+  { d: 'Tus herramientas conectadas, para que nadie copie datos de un lado a otro.', l: ['CRM, correo, web y facturación', 'En bolívares con la tasa del día', 'Si se va la conexión, retoma sola'], cta: 'Quiero automatizar', mas: 'Ver más de automatización', v: <Flujo pasos={[['mensaje', 'WhatsApp', 'Piden una cita'], ['agenda', 'Agenda', 'Reserva la hora'], ['aviso', 'Aviso', 'Un día antes']]} /> },
+  { d: 'Entrenados con tu información para responder, agendar y tomar pedidos.', l: ['WhatsApp, Instagram y tu página', 'A cualquier hora, también feriados', 'Lo difícil pasa a tu equipo'], cta: 'Quiero un chatbot', mas: 'Ver más de chatbots', v: <Chat negocio="Tienda de repuestos" mensajes={['¿Tienen frenos para Corolla 2014?', 'Sí, a $28 el juego. ¿Te los apartamos?']} /> },
 ];
 
 export default function Servicios() {

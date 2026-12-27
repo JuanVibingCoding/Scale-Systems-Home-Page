@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import Pal from '../Pal';
 import { sinMovimiento, useEscena } from '@/lib/use-escena';
 
@@ -61,6 +62,7 @@ export default function Automatizacion() {
             })}
           </div>
         </div>
+        <p className="ap" style={{ marginTop: 36 }}><Link className="bt sv" href="/servicio/automatizacion">Ver más de automatización</Link></p>
       </div>
     </section>
   );

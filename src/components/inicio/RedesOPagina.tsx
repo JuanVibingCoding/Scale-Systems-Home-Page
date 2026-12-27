@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import Pal from '../Pal';
 import { PaginaBlusa } from '../piezas';
 import { sinMovimiento } from '@/lib/use-escena';
@@ -36,6 +37,7 @@ export default function RedesOPagina() {
           <div className="ap" aria-live="polite" style={{ '--n': 1 } as React.CSSProperties}>
             {RAZONES[m].map(([a, b]) => <div className="rz" key={a}><b>{a}</b><span className="t2">{b}</span></div>)}
           </div>
+          <p className="ap" style={{ '--n': 2, marginTop: 26 } as React.CSSProperties}><Link className="bt sv" href="/servicio/diseno-web">Ver más de diseño web</Link></p>
         </div>
         <div className="ap esc fijo" data-m={m} style={{ '--n': 1 } as React.CSSProperties}>
           <div className="cap red">

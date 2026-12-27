@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const ENLACES = [
-  ['Diseño web', '/#web'],
-  ['Automatización', '/#automatizacion'],
-  ['Chatbots', '/#chatbots'],
+  ['Diseño web', '/servicio/diseno-web'],
+  ['Automatización', '/servicio/automatizacion'],
+  ['Chatbots', '/servicio/chatbots'],
   ['Trabajo', '/#trabajo'],
   ['Precios', '/#precios'],
   ['Blog', '/blog'],
@@ -23,6 +23,9 @@ export function Logo() {
     </Link>
   );
 }
+
+/** El blog se marca también dentro de un artículo; las secciones de la portada (#) nunca. */
+const actual = (h: string, ruta: string) => (h === ruta || (h === '/blog' && ruta.startsWith('/blog/')) ? 'page' as const : undefined);
 
 export default function Cabecera() {
   const menu = useRef<HTMLDetailsElement>(null);
@@ -41,7 +44,7 @@ export default function Cabecera() {
       <div className="w">
         <Logo />
         <nav className="gra" aria-label="Principal">
-          {ENLACES.map(([t, h]) => <Link key={h} href={h} aria-current={h === '/blog' && ruta.startsWith('/blog') ? 'page' : undefined}>{t}</Link>)}
+          {ENLACES.map(([t, h]) => <Link key={h} href={h} aria-current={actual(h, ruta)}>{t}</Link>)}
         </nav>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <button type="button" className="tema" onClick={cambia} aria-label="Cambiar entre claro y oscuro">
@@ -52,7 +55,7 @@ export default function Cabecera() {
           <details className="menu solo" ref={menu} onKeyDown={(e) => { if (e.key === 'Escape') { cierra(); menu.current?.querySelector('summary')?.focus(); } }}>
             <summary>Menú</summary>
             <nav aria-label="Principal en teléfono">
-              {ENLACES.map(([t, h]) => <Link key={h} href={h} onClick={cierra}>{t}</Link>)}
+              {ENLACES.map(([t, h]) => <Link key={h} href={h} aria-current={actual(h, ruta)} onClick={cierra}>{t}</Link>)}
               <a href="#contacto" onClick={cierra}>Contacto</a>
             </nav>
           </details>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import Pal from '../Pal';
 
 const DUDAS = [
@@ -22,6 +23,7 @@ export default function Chatbots() {
             {DUDAS.map((x, i) => <button key={x.q} type="button" className="pil" aria-pressed={i === k} onClick={() => setK(i)}>{x.q}</button>)}
           </div>
           <p className="ap t2" style={{ '--n': 1, marginTop: 26, maxWidth: '26em' } as React.CSSProperties}>Estas son de muestra. El nuestro sí te contesta de verdad: <a href="#habla" style={{ color: 'var(--t)', fontWeight: 600 }}>habla con él</a>.</p>
+          <p className="ap" style={{ '--n': 2, marginTop: 22 } as React.CSSProperties}><Link className="bt sv" href="/servicio/chatbots">Ver más de chatbots</Link></p>
         </div>
         <div className="ap fijo" aria-live="polite" style={{ '--n': 1, display: 'grid', gap: 14, color: '#10131f' } as React.CSSProperties}>
           <div style={{ background: '#dfe8d5', borderRadius: 34, overflow: 'hidden', minHeight: 344 }}>
